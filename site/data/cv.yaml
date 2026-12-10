@@ -1,8 +1,5 @@
-# Public content for liam-hart.github.io, curated 2026-12-10 (lane US-09) from liam-cv
-# (sections/*.tex and references/cv.bib, working tree of 2026-12-07) and the live site.
-# Left out on purpose: the manuscript in co-author review, the M.S. thesis title, pending
-# applications, mentee and referee names and contacts, and any project detail not already
-# public in a presented title. Other people appear only as published co-authors.
+# Public content for liam-hart.github.io, curated from the CV for public release.
+# Every page renders from this file. Other people appear only as published co-authors.
 
 profile:
   name: Liam W. Hart
@@ -29,7 +26,7 @@ profile:
 
 # Paragraphs for the home page / about section, in order.
 bio:
-  - I am a Ph.D. student in Psychology (Cognition and Brain Sciences) at Georgia Tech, where I work in the Tran Memory Lab and the Janus Lab. My research asks how memory for real places and real lives takes shape, and how it changes as we age.
+  - I am a Ph.D. student in Psychology (Cognition and Brain Sciences) at Georgia Tech, where I work in the Tran Memory Lab and the Janus Lab. My research asks how real-world memory takes shape, and how it changes as we age.
   - I combine eye tracking and virtual reality with natural language processing and multilevel modeling, so that the questions can come from everyday experience while the measures stay precise.
   - Before graduate school I coordinated a multi-site clinical trial at Henry Ford Health and studied beliefs and argumentative writing at Grand Valley State University. Outside the lab I lead climbing trips and teach climbing with Outdoor Recreation Georgia Tech.
 
@@ -46,12 +43,12 @@ labs:
 research_themes:
   - id: exploring-space
     title: How exploring a space shapes memory
-    summary: When we walk into a new room, where we look and how we move may shape what we later remember about it. I use eye tracking in virtual reality to follow that exploration as it happens and relate it to what people remember afterwards.
+    summary: How does the way we explore a space shape real-world memory? I use eye tracking in virtual reality to study how people explore spaces and how memories form.
     keywords: [Eye tracking, Virtual reality, Real-world memory]
     related_talks: [hart2026xrbytes, hart2026explore]
   - id: life-stories
     title: Life stories in later life
-    summary: Older adults often tell rich, detailed stories about the events that mattered most to them. Using natural language processing on life-story narratives, I study how general knowledge about one's life supports the episodic detail people recall about personally significant memories.
+    summary: Using natural language processing on life-story narratives, I study how general knowledge about one's life supports the episodic detail older adults recall about personally significant memories.
     keywords: [Autobiographical memory, Cognitive aging, Natural language processing]
     related_talks: [hart2026psychonomics, hart2026brownbag]
   - id: beliefs-writing
@@ -62,8 +59,6 @@ research_themes:
 
 # Dated public items, newest first.
 news:
-  - date: 2026-12
-    text: Named a 2027 Community Engagement Graduate Fellow by the College of Sciences at Georgia Tech, made possible by Google.
   - date: 2026-11
     text: Presented a poster on semantic breadth and autobiographical memory in old age at the 67th Annual Meeting of the Psychonomic Society in San Diego.
   - date: 2026-11
@@ -91,7 +86,7 @@ positions:
   - title: Ph.D. Student
     org: Tran Memory Lab, Georgia Institute of Technology
     dates: 2024 – present
-    summary: Eye tracking and virtual reality studies of how exploring an environment shapes memory for it.
+    summary: Eye tracking in virtual reality, on how people explore spaces and how memories form.
   - title: Ph.D. Student
     org: Janus Lab, Georgia Institute of Technology
     dates: 2024 – present
@@ -317,7 +312,7 @@ teaching:
 mentoring:
   title: Research Mentor, Tran Memory Lab
   dates: 2026 – present
-  summary: I mentor undergraduate research assistants and summer high school research interns in experiment design, virtual reality environment building, eye-tracking operation and data collection, and work alongside graduate collaborators on user experience, VR development and data pipelines.
+  summary: I mentor undergraduate and high school research assistants in a virtual reality and eye-tracking memory lab.
 
 certificates:
   - name: Tobii Eye Tracking Certification Program
@@ -325,7 +320,7 @@ certificates:
     year: "2026"
   - name: Tech to Teaching Certificate
     org: Center for Teaching and Learning, Georgia Institute of Technology
-    year: 2025 – 2026
+    year: 2025 – 2026 (expected)
   - name: Deep Learning Certificate
     org: Neuromatch Academy
     year: "2025"
@@ -335,10 +330,6 @@ certificates:
 
 awards:
   fellowships:
-    - name: Community Engagement Graduate Fellowship
-      org: C-PIES, College of Sciences, Georgia Institute of Technology
-      years: 2027 – 2028
-      note: Made possible by Google; recognized as an Auyang Family Community Engagement Fellow
     - name: President's Fellowship
       org: Georgia Institute of Technology
       years: 2024 – 2028
@@ -382,7 +373,7 @@ awards:
     - name: Google Antigravity for Scientists
       org: Google
       years: 2026 – 2027
-      note: Selected for upgraded frontier-model research access
+      note: Selected for six months of upgraded frontier-model research access, through May 2027
     - name: Excellence-in-a-Discipline Award
       org: Grand Valley State University
       years: "2022"
@@ -449,6 +440,9 @@ service:
       - role: Expedition Leader & Climbing Instructor
         org: Outdoor Recreation Georgia Tech
         years: 2025 –
+      - role: Rock Climbing Gear Chair
+        org: Outdoor Recreation Georgia Tech
+        years: 2025 – 2026
       - role: President
         org: Psi Chi Chapter, Grand Valley State University
         years: "2021"
