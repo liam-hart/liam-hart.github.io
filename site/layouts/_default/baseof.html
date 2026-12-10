@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="{{ "img/icon.png" | relURL }}">
 <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
 </head>
-<body class="{{ if .IsHome }}home{{ else }}inner{{ end }}">
+<body id="top" class="{{ if .IsHome }}home{{ else }}inner{{ end }}">
 <a class="skip" href="#main">Skip to main content</a>
 {{ partial "header.html" . }}
 <main id="main" tabindex="-1">

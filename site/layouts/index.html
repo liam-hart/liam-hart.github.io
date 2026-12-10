@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{ $pr := site.Data.cv.profile }}{{ $i := site.Data.cv.interests }}
-<section class="hero" id="top">
+<section class="hero">
   <img class="hero-img" src="{{ "img/banner.jpg" | relURL }}" alt="" width="1400" height="1050" fetchpriority="high">
   <div class="hero-scrim"></div>
   <div class="scan-wrap">{{ partial "scanpath.html" . }}</div>
