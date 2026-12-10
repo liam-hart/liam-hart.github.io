@@ -1,0 +1,5 @@
+{{- $me := .me -}}{{- $n := len .authors -}}
+{{- range $i, $a := .authors -}}
+{{- if gt $i 0 -}}{{- if eq $i (sub $n 1) -}}{{ if gt $n 2 }},{{ end }} &amp; {{ else }}, {{ end -}}{{- end -}}
+{{- if eq (add $i 1) $me }}<strong>{{ $a }}</strong>{{ else }}{{ $a }}{{ end -}}
+{{- end -}}

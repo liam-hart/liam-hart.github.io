@@ -1,0 +1,11 @@
+{{ $pr := site.Data.cv.profile }}
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p class="mono">{{ $pr.name }}<br>{{ $pr.unit }}, {{ $pr.institution }}<br>{{ $pr.location }}</p>
+    <ul class="plain links">
+      <li><a href="mailto:{{ $pr.email }}">Email</a></li>
+      {{ range $pr.links }}<li><a href="{{ .url }}" rel="me noopener">{{ .label }}</a></li>{{ end }}
+    </ul>
+    <p><a href="#top">Back to top</a></p>
+  </div>
+</footer>

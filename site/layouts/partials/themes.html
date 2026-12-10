@@ -1,0 +1,9 @@
+<div class="cards">
+{{ range site.Data.cv.research_themes }}
+  <article class="card" id="{{ .id }}">
+    <h3>{{ .title }}</h3>
+    <p>{{ .summary }}</p>
+    <ul class="chips plain">{{ range .keywords }}<li>{{ . }}</li>{{ end }}</ul>
+  </article>
+{{ end }}
+</div>

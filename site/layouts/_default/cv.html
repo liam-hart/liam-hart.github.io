@@ -1,0 +1,51 @@
+{{ define "main" }}
+{{ $d := site.Data.cv }}{{ $pr := $d.profile }}
+<div class="wrap pagehead">
+  <h1>{{ .Title }}</h1>
+  <p class="lede">{{ $pr.name }}, {{ $pr.role }}, {{ $pr.unit }}, {{ $pr.institution }}, {{ $pr.location }}.</p>
+  <p><a href="mailto:{{ $pr.email }}">{{ $pr.email }}</a></p>
+  <ul class="chips plain">{{ range $pr.links }}<li><a href="{{ .url }}" rel="me noopener">{{ .label }}</a></li>{{ end }}</ul>
+  <nav class="jump" aria-label="On this page"><ul class="plain">
+    {{ range slice (dict "i" "education" "n" "Education") (dict "i" "positions" "n" "Research experience") (dict "i" "pubs" "n" "Publications") (dict "i" "pres" "n" "Presentations") (dict "i" "teach" "n" "Teaching and mentoring") (dict "i" "certs" "n" "Certificates") (dict "i" "awards" "n" "Awards") (dict "i" "service" "n" "Service") (dict "i" "skills" "n" "Skills") }}<li><a href="#{{ .i }}">{{ .n }}</a></li>{{ end }}
+  </ul></nav>
+</div>
+
+<div class="wrap cv">
+<section id="about" aria-labelledby="about-h"><h2 id="about-h">About</h2>{{ range $d.bio }}<p>{{ . }}</p>{{ end }}
+  <dl class="facts"><dt>Specialization</dt><dd>{{ delimit $d.interests.specialization ", " }}</dd><dt>Competence</dt><dd>{{ delimit $d.interests.competence ", " }}</dd><dt>Labs</dt><dd>{{ range $k, $l := $d.labs }}{{ if $k }}, {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end }}</dd></dl>
+</section>
+
+<section id="education" aria-labelledby="education-h"><h2 id="education-h">Education</h2>
+<ul class="rows plain">{{ range $d.education }}<li><span class="mono when">{{ .dates }}</span><div><h3>{{ .degree }}</h3><p class="sub">{{ .institution }}</p>{{ with .note }}<p>{{ . }}</p>{{ end }}</div></li>{{ end }}</ul></section>
+
+<section id="positions" aria-labelledby="positions-h"><h2 id="positions-h">Research experience</h2>
+<ul class="rows plain">{{ range $d.positions }}<li><span class="mono when">{{ .dates }}</span><div><h3>{{ .title }}</h3><p class="sub">{{ .org }}</p><p>{{ .summary }}</p></div></li>{{ end }}</ul></section>
+
+<section id="pubs" aria-labelledby="pubs-h"><h2 id="pubs-h">Publications</h2>
+<div class="pubs">{{ range $d.publications }}{{ partial "pub.html" . }}{{ end }}</div></section>
+
+<section id="pres" aria-labelledby="pres-h"><h2 id="pres-h">Presentations</h2>
+<ul class="rows plain">{{ range $d.presentations }}
+<li><span class="mono when">{{ .year }}</span><div><h3>{{ .title }}</h3><p class="authors">{{ partial "authors.html" . }}</p><p class="sub">{{ .venue }} <span class="mono">({{ if eq .type "poster" }}poster{{ else }}talk{{ end }}, {{ .scope }})</span></p>{{ with .file }}<p><a href="{{ . | relURL }}">PDF</a></p>{{ end }}</div></li>{{ end }}</ul></section>
+
+<section id="teach" aria-labelledby="teach-h"><h2 id="teach-h">Teaching and mentoring</h2>
+<ul class="rows plain">{{ range $d.teaching }}<li><span class="mono when">{{ .terms }}</span><div><h3>{{ .course }}</h3><p class="sub">{{ .role }}, {{ .org }}</p><p>{{ .summary }}</p></div></li>{{ end }}
+<li><span class="mono when">{{ $d.mentoring.dates }}</span><div><h3>{{ $d.mentoring.title }}</h3><p>{{ $d.mentoring.summary }}</p></div></li></ul></section>
+
+<section id="certs" aria-labelledby="certs-h"><h2 id="certs-h">Certificates</h2>
+<ul class="rows plain">{{ range $d.certificates }}<li><span class="mono when">{{ .year }}</span><div><h3>{{ .name }}</h3><p class="sub">{{ .org }}</p></div></li>{{ end }}</ul></section>
+
+<section id="awards" aria-labelledby="awards-h"><h2 id="awards-h">Awards</h2>
+{{ range slice (dict "h" "Fellowships" "l" $d.awards.fellowships) (dict "h" "Grants" "l" $d.awards.grants) (dict "h" "Honors" "l" $d.awards.honors) }}
+<h3 class="grp">{{ .h }}</h3>
+<ul class="rows plain">{{ range .l }}<li><span class="mono when">{{ .years }}</span><div><h4>{{ .name }}</h4><p class="sub">{{ .org }}</p>{{ with .note }}<p>{{ . }}</p>{{ end }}</div></li>{{ end }}</ul>
+{{ end }}</section>
+
+<section id="service" aria-labelledby="service-h"><h2 id="service-h">Service</h2>
+{{ range $d.service }}<h3 class="grp">{{ .group }}</h3>
+<ul class="rows plain">{{ range .items }}<li><span class="mono when">{{ .years }}</span><div><h4>{{ .role }}</h4><p class="sub">{{ .org }}</p></div></li>{{ end }}</ul>{{ end }}</section>
+
+<section id="skills" aria-labelledby="skills-h"><h2 id="skills-h">Skills</h2>
+<ul class="rows plain">{{ range $d.skills }}<li><span class="mono when">{{ .name }}</span><div><p>{{ .detail }}</p></div></li>{{ end }}</ul></section>
+</div>
+{{ end }}

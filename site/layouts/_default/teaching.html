@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{ $d := site.Data.cv }}
+<div class="wrap pagehead"><h1>{{ .Title }}</h1><p class="lede">{{ .Description }}</p></div>
+<section class="wrap" aria-labelledby="te-h">
+  <h2 id="te-h">Teaching</h2>
+  <ul class="rows plain">
+  {{ range $d.teaching }}
+    <li><span class="mono when">{{ .terms }}</span><div><h3>{{ .course }}</h3><p class="sub">{{ .role }}, {{ .org }}</p><p>{{ .summary }}</p></div></li>
+  {{ end }}
+  </ul>
+</section>
+<section class="band" aria-labelledby="me-h">
+  <div class="wrap">
+    <h2 id="me-h">Mentoring</h2>
+    <ul class="rows plain"><li><span class="mono when">{{ $d.mentoring.dates }}</span><div><h3>{{ $d.mentoring.title }}</h3><p>{{ $d.mentoring.summary }}</p></div></li></ul>
+  </div>
+</section>
+<section class="wrap" aria-labelledby="ce-h">
+  <h2 id="ce-h">Certificates</h2>
+  <ul class="rows plain">
+  {{ range $d.certificates }}<li><span class="mono when">{{ .year }}</span><div><h3>{{ .name }}</h3><p class="sub">{{ .org }}</p></div></li>{{ end }}
+  </ul>
+</section>
+{{ end }}

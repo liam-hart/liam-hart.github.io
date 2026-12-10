@@ -1,0 +1,61 @@
+{{ define "main" }}
+{{ $pr := site.Data.cv.profile }}{{ $i := site.Data.cv.interests }}
+<section class="hero" id="top">
+  <img class="hero-img" src="{{ "img/banner.jpg" | relURL }}" alt="" width="1400" height="1050" fetchpriority="high">
+  <div class="hero-scrim"></div>
+  <div class="scan-wrap">{{ partial "scanpath.html" . }}</div>
+  <div class="wrap hero-in">
+    <p class="role">{{ $pr.role }}, {{ $pr.institution }}</p>
+    <h1>{{ $pr.name }}</h1>
+    <p class="tagline">{{ $pr.tagline }}</p>
+    <p class="btns">
+      <a class="btn primary" href="{{ "research/" | relURL }}">Research</a>
+      <a class="btn" href="{{ "cv/" | relURL }}">CV</a>
+      <a class="btn" href="mailto:{{ $pr.email }}">Email</a>
+    </p>
+  </div>
+</section>
+
+<section class="wrap about" aria-labelledby="about-h">
+  <img class="portrait" src="{{ $pr.avatar | relURL }}" alt="{{ $pr.avatar_alt }}" width="800" height="800" loading="lazy">
+  <div>
+    <h2 id="about-h">About</h2>
+    {{ range site.Data.cv.bio }}<p>{{ . }}</p>{{ end }}
+    <dl class="facts">
+      <dt>Specialization</dt><dd>{{ delimit $i.specialization ", " }}</dd>
+      <dt>Competence</dt><dd>{{ delimit $i.competence ", " }}</dd>
+      <dt>Labs</dt><dd>{{ range $k, $l := site.Data.cv.labs }}{{ if $k }}, {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end }}</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="themes-h">
+  <div class="wrap">
+    <h2 id="themes-h">Research themes</h2>
+    {{ partial "themes.html" . }}
+    <p class="more"><a href="{{ "research/" | relURL }}">More on the research page</a></p>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="recent-h">
+  <h2 id="recent-h">Recent</h2>
+  {{ partial "news.html" . }}
+</section>
+
+<section class="wrap" aria-labelledby="sel-h">
+  <h2 id="sel-h">Selected publications</h2>
+  <div class="pubs">
+  {{ range site.Data.cv.publications }}{{ partial "pub.html" . }}{{ end }}
+  </div>
+  <p class="more"><a href="{{ "publications/" | relURL }}">All publications</a></p>
+</section>
+
+<section class="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Contact</h2>
+    <p><a class="big" href="mailto:{{ $pr.email }}">{{ $pr.email }}</a></p>
+    <p>{{ $pr.unit }}, {{ $pr.institution }}, {{ $pr.location }}</p>
+    <ul class="chips plain">{{ range $pr.links }}<li><a href="{{ .url }}" rel="me noopener">{{ .label }}</a></li>{{ end }}</ul>
+  </div>
+</section>
+{{ end }}

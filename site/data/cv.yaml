@@ -1,0 +1,470 @@
+# Public content for liam-hart.github.io, curated 2026-12-10 (lane US-09) from liam-cv
+# (sections/*.tex and references/cv.bib, working tree of 2026-12-07) and the live site.
+# Left out on purpose: the manuscript in co-author review, the M.S. thesis title, pending
+# applications, mentee and referee names and contacts, and any project detail not already
+# public in a presented title. Other people appear only as published co-authors.
+
+profile:
+  name: Liam W. Hart
+  short_name: Liam Hart
+  role: Ph.D. Student in Psychology
+  unit: School of Psychological & Brain Sciences
+  institution: Georgia Institute of Technology
+  location: Atlanta, Georgia
+  email: lhart39@gatech.edu
+  avatar: img/avatar.jpg
+  avatar_alt: Portrait of Liam Hart
+  tagline: I study how people remember the places and experiences of their lives, and how that memory changes with age.
+  links:
+    - label: Google Scholar
+      url: https://scholar.google.com/citations?user=heRC7EQAAAAJ&hl=en
+    - label: ORCID
+      url: https://orcid.org/0009-0000-2422-914X
+    - label: GitHub
+      url: https://github.com/liam-hart
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/liam-hart-322124175/
+    - label: OSF
+      url: https://osf.io/4kx9t/
+
+# Paragraphs for the home page / about section, in order.
+bio:
+  - I am a Ph.D. student in Psychology (Cognition and Brain Sciences) at Georgia Tech, where I work in the Tran Memory Lab and the Janus Lab. My research asks how memory for real places and real lives takes shape, and how it changes as we age.
+  - I combine eye tracking and virtual reality with natural language processing and multilevel modeling, so that the questions can come from everyday experience while the measures stay precise.
+  - Before graduate school I coordinated a multi-site clinical trial at Henry Ford Health and studied beliefs and argumentative writing at Grand Valley State University. Outside the lab I lead climbing trips and teach climbing with Outdoor Recreation Georgia Tech.
+
+interests:
+  specialization: [Episodic memory, Real-world memory, Cognitive aging]
+  competence: [Eye tracking, Virtual reality, Natural language processing, Multilevel modeling]
+
+labs:
+  - name: Tran Memory Lab
+    url: https://www.tammytranlab.com/
+  - name: Janus Lab
+    url: https://sites.gatech.edu/liaolab/
+
+research_themes:
+  - id: exploring-space
+    title: How exploring a space shapes memory
+    summary: When we walk into a new room, where we look and how we move may shape what we later remember about it. I use eye tracking in virtual reality to follow that exploration as it happens and relate it to what people remember afterwards.
+    keywords: [Eye tracking, Virtual reality, Real-world memory]
+    related_talks: [hart2026xrbytes, hart2026explore]
+  - id: life-stories
+    title: Life stories in later life
+    summary: Older adults often tell rich, detailed stories about the events that mattered most to them. Using natural language processing on life-story narratives, I study how general knowledge about one's life supports the episodic detail people recall about personally significant memories.
+    keywords: [Autobiographical memory, Cognitive aging, Natural language processing]
+    related_talks: [hart2026psychonomics, hart2026brownbag]
+  - id: beliefs-writing
+    title: Earlier work on beliefs and learning
+    summary: As an undergraduate I studied how people update their beliefs when they learn what they used to think, how beliefs shape argumentative writing, and whether a service-learning course on aging changes students' attitudes toward older adults.
+    keywords: [Belief change, Argumentative writing, Attitudes toward aging]
+    related_talks: [hart2023midwestcogsci, hart2022textdiscourse]
+
+# Dated public items, newest first.
+news:
+  - date: 2026-12
+    text: Named a 2027 Community Engagement Graduate Fellow by the College of Sciences at Georgia Tech, made possible by Google.
+  - date: 2026-11
+    text: Presented a poster on semantic breadth and autobiographical memory in old age at the 67th Annual Meeting of the Psychonomic Society in San Diego.
+  - date: 2026-11
+    text: Gave the XR Bytes Research Seminar talk "What Can Eye Tracking in Virtual Reality Reveal About How Memories Form?" at the ADC XR Makerspace.
+  - date: 2026-11
+    text: Led a virtual reality and eye-tracking demonstration in VRLandia for high school students in the School of Psychology Dual Enrollment Program.
+  - date: 2026-10
+    text: Completed the three-day Tobii Eye Tracking Certification Program in Reston, Virginia.
+  - date: 2026-09
+    text: Spoke at the Cognition & Brain Sciences Brown Bag on how the way we explore a space shapes real-world memory.
+
+education:
+  - degree: Ph.D., Psychology (Cognition and Brain Sciences)
+    institution: Georgia Institute of Technology
+    dates: 2024 – 2029 (expected)
+  - degree: M.S., Psychology (Adult Development and Aging)
+    institution: Georgia Institute of Technology
+    dates: 2024 – 2026
+  - degree: B.S., Psychology; minor in Applied Statistics
+    institution: Grand Valley State University
+    dates: 2018 – 2021
+    note: Research Designation and Honors
+
+positions:
+  - title: Ph.D. Student
+    org: Tran Memory Lab, Georgia Institute of Technology
+    dates: 2024 – present
+    summary: Eye tracking and virtual reality studies of how exploring an environment shapes memory for it.
+  - title: Ph.D. Student
+    org: Janus Lab, Georgia Institute of Technology
+    dates: 2024 – present
+    summary: Natural language processing of older adults' life-story narratives.
+  - title: Research Coordinator
+    org: Department of Research Design & Analysis, Henry Ford Health
+    dates: 2023 – 2024
+    summary: Coordinated BRIGHT (Building a Renewed ImaGe after Head & Neck Cancer Treatment), a multi-site randomized controlled trial.
+  - title: Undergraduate Researcher
+    org: Social Cognition Lab, Grand Valley State University
+    dates: 2020 – 2023
+    summary: How beliefs influence argumentative essay writing.
+  - title: Undergraduate Researcher
+    org: Independent study, Grand Valley State University
+    dates: 2019 – 2022
+    summary: Curricular interventions on ageism in college students.
+  - title: Undergraduate Research Assistant
+    org: Exercise Science Lab, Grand Valley State University
+    dates: 2018 – 2019
+    summary: Effects of pre-exercise treatments on power output.
+
+# Peer-reviewed journal articles. "me" marks Liam's position (1-based) for highlighting.
+publications:
+  - id: hart2025beliefs
+    authors: ["Hart, L. W.", "Wolfe, M. B.", "Williams, T. J.", "Russell, G. M."]
+    me: 1
+    year: 2025
+    title: Beliefs influence argumentative essay writing
+    venue: Instructional Science
+    details: 53(2), 151–172
+    doi: 10.1007/s11251-024-09663-x
+    kind: Educational scholarship
+  - id: wolfe2024verification
+    authors: ["Wolfe, M. B.", "Williams, T. J.", "Denison, A. J.", "Hart, L. W."]
+    me: 4
+    year: 2024
+    title: Verification of past beliefs influences current beliefs
+    venue: The Open Psychology Journal
+    details: 17(1), e18743501351250
+    doi: 10.2174/0118743501351250241129115353
+    kind: Empirical article
+  - id: hart2023aging
+    authors: ["Hart, L.", "Chen, J."]
+    me: 1
+    year: 2023
+    title: Can a course on aging with a service-learning component change students' attitudes toward aging?
+    venue: Educational Gerontology
+    details: 49(10), 894–904
+    doi: 10.1080/03601277.2023.2178171
+    kind: Educational scholarship
+
+# Presentations, newest first. type: talk | poster. scope: conference | invited | institutional.
+# file: an already-public PDF from the current site, if one exists.
+presentations:
+  - id: hart2026psychonomics
+    year: 2026
+    date: 2026-11-20
+    type: poster
+    scope: conference
+    authors: ["Hart, L.", "Leroux, A.", "Varma, S.", "Oltmanns, T. F.", "Liao, H.-W."]
+    me: 1
+    title: Semantic breadth predicts episodic and non-episodic details in personally significant autobiographical memories in old age
+    venue: Psychonomic Society 67th Annual Meeting, San Diego, CA
+  - id: hart2026xrbytes
+    year: 2026
+    date: 2026-11-13
+    type: talk
+    scope: institutional
+    authors: ["Hart, L. W."]
+    me: 1
+    title: What can eye tracking in virtual reality reveal about how memories form?
+    venue: XR Bytes Research Seminar, ADC XR Makerspace, Georgia Institute of Technology
+  - id: hart2026explore
+    year: 2026
+    date: 2026-09-16
+    type: talk
+    scope: institutional
+    authors: ["Hart, L. W."]
+    me: 1
+    title: How does the way we explore a space shape real-world memory?
+    venue: Cognition & Brain Sciences Brown Bag, Georgia Institute of Technology
+  - id: hart2026brownbag
+    year: 2026
+    date: 2026-04-01
+    type: talk
+    scope: institutional
+    authors: ["Hart, L. W."]
+    me: 1
+    title: "Semantic scaffolding supports detailed autobiographical memory in older adults: Evidence from life story narratives"
+    venue: Cognition & Brain Sciences Brown Bag, Georgia Institute of Technology
+  - id: sragi2025prom
+    year: 2025
+    type: poster
+    scope: conference
+    authors: ["Sragi, Z.", "Elsiss, F.", "Adjei Boakye, E.", "Coyne, P.", "Zreik, M.", "Springer, K.", "Nair, M.", "Murphy, D.", "Copeland, L.", "Redding, A.", "Choi, E.", "Hart, L. W.", "Chang, S.", "Hirko, K.", "Tam, S."]
+    me: 12
+    title: "Enhancing PROM engagement: A mixed methods approach to reminder interventions and patient preferences in head and neck cancer"
+    venue: American Head and Neck Society Annual Meeting
+  - id: okifo2024equity
+    year: 2024
+    type: poster
+    scope: conference
+    authors: ["Okifo, O.", "Adjei Boakye, E.", "Hart, L. W.", "Wilson, C.", "Hirko, K.", "Al-Antary, N.", "Chang, S.", "Elsiss, F.", "Ryan, M.", "Zatirka, T.", "Tam, S."]
+    me: 3
+    title: Socioeconomic factors impacting equity in completion of patient-reported outcome measures among patients with head and neck cancer
+    venue: American Head and Neck Society (AHNS) Annual Meeting at COSM
+  - id: hart2024bright
+    year: 2024
+    type: poster
+    scope: institutional
+    authors: ["Hart, L. W.", "Slavin-Spenny, O.", "Halama, F.", "McLeod, T.", "Schultz, R.", "Tam, S.", "Chang, S.", "Graboyes, E."]
+    me: 1
+    title: "Effects of a brief cognitive behavioral treatment vs attention control for body image-related distress among head and neck cancer survivors: A multi-site RCT"
+    venue: Henry Ford Health Annual Research Symposium
+    file: slides/2024-hfmg-bright-poster.pdf
+  - id: hart2023midwestcogsci
+    year: 2023
+    type: poster
+    scope: conference
+    authors: ["Hart, L. W.", "Russell, G. M.", "Wolfe, M. B.", "Williams, T. J."]
+    me: 1
+    title: Beliefs influence argumentative writing
+    venue: Midwest Cognitive Science Conference
+    file: slides/2023-cogsci-beliefs-poster.pdf
+  - id: hart2023invited
+    year: 2023
+    type: talk
+    scope: invited
+    authors: ["Hart, L. W."]
+    me: 1
+    title: "Research, student scholarship, and beyond: My academic journey"
+    venue: Grand Valley State University Student Scholars Day
+    file: slides/2023-ssd-research-talk.pdf
+  - id: hart2022textdiscourse
+    year: 2022
+    type: talk
+    scope: conference
+    authors: ["Hart, L. W.", "Russell, G. M.", "Wolfe, M. B.", "Williams, T. J."]
+    me: 1
+    title: Belief change after reading predicts argumentative essay content
+    venue: Annual Meeting of the Society for Text and Discourse (virtual)
+    file: slides/2022-std-beliefs-talk.pdf
+  - id: hart2022mpa
+    year: 2022
+    type: poster
+    scope: conference
+    authors: ["Hart, L. W.", "Russell, G. M.", "Wolfe, M. B.", "Williams, T. J."]
+    me: 1
+    title: Information about past beliefs influences current beliefs
+    venue: Midwestern Psychological Association Conference
+    file: slides/2022-mpa-beliefs-poster.pdf
+  - id: hart2022ssd
+    year: 2022
+    type: poster
+    scope: institutional
+    authors: ["Hart, L. W.", "Russell, G. M."]
+    me: 1
+    title: Information about past beliefs influences current beliefs
+    venue: Grand Valley State University Student Scholars Day
+  - id: hart2021showcase
+    year: 2021
+    type: talk
+    scope: institutional
+    authors: ["Hart, L. W."]
+    me: 1
+    title: Information about past beliefs influences current beliefs
+    venue: Grand Valley State University Student Summer Scholars Showcase
+    file: slides/2021-sss-beliefs-talk.pdf
+  - id: hart2021ageism
+    year: 2021
+    type: talk
+    scope: institutional
+    authors: ["Hart, L. W."]
+    me: 1
+    title: Can ageism be reduced by service learning built in a lecture-based aging course?
+    venue: Grand Valley State University Student Scholars Day (virtual)
+    file: slides/2021-ssd-ageism-talk.pdf
+  - id: hart2020mindfulness
+    year: 2020
+    type: poster
+    scope: conference
+    authors: ["Hart, L. W."]
+    me: 1
+    title: Effect of mindfulness meditation on life satisfaction and self-esteem in retirement home residents
+    venue: Art and Science of Aging Conference
+    file: slides/2020-aasa-mindfulness-poster.pdf
+  - id: gordon2019power
+    year: 2019
+    type: poster
+    scope: institutional
+    authors: ["Gordon, J.", "Hart, L. W.", "Montalbano, J.", "Warner, A.", "Zanders, S."]
+    me: 2
+    title: The effect of different pre-exercise treatments on power output
+    venue: Grand Valley State University Student Scholars Day
+
+teaching:
+  - role: Lab Instructor
+    course: Cognitive Psychology (PSYC 4011)
+    org: Georgia Institute of Technology
+    terms: Fall 2025, Spring 2026
+    summary: Taught weekly labs and led discussion of cognitive psychology concepts.
+  - role: Teaching Assistant
+    course: Developmental Psychology (PSYC 2103)
+    org: Georgia Institute of Technology
+    terms: Fall 2024, Summer 2025
+    summary: Created course materials, graded assignments and held office hours.
+  - role: Teaching Assistant
+    course: General Psychology (PSYC 1101)
+    org: Georgia Institute of Technology
+    terms: Spring 2025
+    summary: Created course materials, graded assignments and held office hours.
+  - role: Graduate Teaching Fellow
+    course: TA Development Academy
+    org: Center for Teaching and Learning, Georgia Institute of Technology
+    terms: "2026"
+    summary: Designed and led a workshop on ethical student AI use and responsible AI integration for teaching assistants.
+  - role: Peer Mentor
+    course: Psych Friends
+    org: Grand Valley State University
+    terms: "2021"
+    summary: One-on-one advising for undergraduate psychology students.
+
+mentoring:
+  title: Research Mentor, Tran Memory Lab
+  dates: 2026 – present
+  summary: I mentor undergraduate research assistants and summer high school research interns in experiment design, virtual reality environment building, eye-tracking operation and data collection, and work alongside graduate collaborators on user experience, VR development and data pipelines.
+
+certificates:
+  - name: Tobii Eye Tracking Certification Program
+    org: Tobii, Reston, VA
+    year: "2026"
+  - name: Tech to Teaching Certificate
+    org: Center for Teaching and Learning, Georgia Institute of Technology
+    year: 2025 – 2026
+  - name: Deep Learning Certificate
+    org: Neuromatch Academy
+    year: "2025"
+  - name: CIRTL Associate Certificate
+    org: Center for the Integration of Research, Teaching & Learning
+    year: "2024"
+
+awards:
+  fellowships:
+    - name: Community Engagement Graduate Fellowship
+      org: C-PIES, College of Sciences, Georgia Institute of Technology
+      years: 2027 – 2028
+      note: Made possible by Google; recognized as an Auyang Family Community Engagement Fellow
+    - name: President's Fellowship
+      org: Georgia Institute of Technology
+      years: 2024 – 2028
+      note: Awarded to the top 10 percent of incoming doctoral students
+    - name: Award for Excellence
+      org: Grand Valley State University
+      years: 2018 – 2021
+      note: Incoming freshman merit scholarship
+    - name: Faculty Scholarship
+      org: Grand Valley State University
+      years: 2018 – 2021
+      note: Incoming freshman merit scholarship
+  grants:
+    - name: Research Experience Fund
+      org: C-PIES, College of Sciences, Georgia Institute of Technology
+      years: "2026"
+      note: Tobii Eye Tracking Certification Program
+    - name: Conference Travel Grant
+      org: Student Government Association, Georgia Institute of Technology
+      years: "2026"
+      note: Annual Meeting of the Psychonomic Society
+    - name: Conference Travel Supplement
+      org: College of Sciences, Georgia Institute of Technology
+      years: "2026"
+      note: Annual Meeting of the Psychonomic Society
+    - name: Graduate Travel Award
+      org: School of Psychological & Brain Sciences, Georgia Institute of Technology
+      years: "2026"
+      note: Annual Meeting of the Psychonomic Society
+    - name: Regional Conference Travel Grant
+      org: Psi Chi
+      years: "2022"
+    - name: Conference Travel Grant
+      org: Office of Undergraduate Research, Grand Valley State University
+      years: "2022"
+    - name: Student Summer Scholars Grant
+      org: Office of Undergraduate Research, Grand Valley State University
+      years: "2021"
+      note: "Do changes in past beliefs influence current beliefs? With M. B. Wolfe"
+  honors:
+    - name: Google Antigravity for Scientists
+      org: Google
+      years: 2026 – 2027
+      note: Selected for upgraded frontier-model research access
+    - name: Excellence-in-a-Discipline Award
+      org: Grand Valley State University
+      years: "2022"
+      note: One undergraduate student recognized in each discipline
+    - name: Robert Hendersen Leadership Award
+      org: Psychology Department, Grand Valley State University
+      years: "2022"
+      note: One psychology student recognized for leadership on campus
+    - name: Outstanding Creative Achievement
+      org: Frederik Meijer Honors College, Grand Valley State University
+      years: "2022"
+      note: "For the podcast Perspectives on Psilocybin: The Science and Mysticism of Magic Mushrooms, one of five honors senior projects selected"
+    - name: Undergraduate Research Scholar Designation
+      org: Grand Valley State University
+      years: "2021"
+    - name: Dean's List
+      org: Grand Valley State University
+      years: 2019 – 2021
+
+service:
+  - group: Conferences and meetings
+    items:
+      - role: Student Steering Committee
+        org: Center for Research and Education in Navigation Annual Meeting (CRaNEcon)
+        years: 2026 –
+      - role: Organizer
+        org: Cognitive Brain Sciences and Aging Brown Bag
+        years: 2025 – 2026
+  - group: Institutional
+    items:
+      - role: Steering Committee
+        org: VRLandia, Georgia Institute of Technology
+        years: 2026 –
+      - role: Advisory Board Member
+        org: Emerging Leaders Program, Georgia Institute of Technology
+        years: 2026 –
+      - role: Panelist
+        org: Psychology Association Graduate Student Panel
+        years: "2025"
+      - role: Poster Judge
+        org: Annual Conference of Psychological Research at Georgia Institute of Technology
+        years: "2025"
+      - role: Panelist
+        org: Grand Valley State University Undergraduate Research Fair
+        years: "2022"
+  - group: Outreach
+    items:
+      - role: Virtual Reality & Eye-Tracking Demonstration Lead
+        org: School of Psychology Dual Enrollment Program, Georgia Institute of Technology
+        years: "2026"
+      - role: Guest Speaker
+        org: CEISMC P.E.A.K. Cognitive and Brain Sciences Summer Camp, Georgia Institute of Technology
+        years: "2026"
+  - group: Reviewing
+    items:
+      - role: Grant reviewer
+        org: President's Undergraduate Research Awards (PURA), Georgia Institute of Technology
+        years: "2026"
+      - role: Ad hoc reviewer
+        org: Educational Gerontology
+        years: ""
+  - group: Leadership
+    items:
+      - role: Expedition Leader & Climbing Instructor
+        org: Outdoor Recreation Georgia Tech
+        years: 2025 –
+      - role: President
+        org: Psi Chi Chapter, Grand Valley State University
+        years: "2021"
+  - group: Memberships
+    items:
+      - role: Member
+        org: Psychonomic Society
+        years: ""
+      - role: Member
+        org: Psi Chi
+        years: ""
+
+skills:
+  - name: Python
+    detail: numpy, pandas, matplotlib, seaborn, scikit-learn, PyTorch, transformers
+  - name: R
+    detail: tidyverse, lme4, stm
+  - name: Data collection
+    detail: Qualtrics, REDCap, Prolific

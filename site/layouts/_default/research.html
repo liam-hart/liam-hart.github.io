@@ -1,0 +1,36 @@
+{{ define "main" }}
+{{ $d := site.Data.cv }}
+<div class="wrap pagehead"><h1>{{ .Title }}</h1><p class="lede">{{ $d.profile.tagline }}</p></div>
+<section class="wrap" aria-labelledby="t-h">
+  <h2 id="t-h" class="sr">Research themes</h2>
+  <div class="themes-long">
+  {{ range $d.research_themes }}
+    <article class="theme" id="{{ .id }}">
+      <h3>{{ .title }}</h3>
+      <p>{{ .summary }}</p>
+      <ul class="chips plain">{{ range .keywords }}<li>{{ . }}</li>{{ end }}</ul>
+      {{ $ids := .related_talks }}
+      <p class="rel"><span class="mono">Related presentations</span></p>
+      <ul class="plain rel-list">
+      {{ range $d.presentations }}{{ if in $ids .id }}<li><a href="{{ "talks/" | relURL }}#{{ .id }}">{{ .title }}</a> <span class="mono">{{ .year }}</span></li>{{ end }}{{ end }}
+      </ul>
+    </article>
+  {{ end }}
+  </div>
+</section>
+<section class="band" aria-labelledby="m-h">
+  <div class="wrap two">
+    <div>
+      <h2 id="m-h">Areas and methods</h2>
+      <dl class="facts">
+        <dt>Specialization</dt><dd>{{ delimit $d.interests.specialization ", " }}</dd>
+        <dt>Competence</dt><dd>{{ delimit $d.interests.competence ", " }}</dd>
+      </dl>
+    </div>
+    <div>
+      <h2>Labs</h2>
+      <ul class="plain">{{ range $d.labs }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}</ul>
+    </div>
+  </div>
+</section>
+{{ end }}
