@@ -1,6 +1,6 @@
 {{ define "main" }}
 <div class="wrap pagehead"><h1>{{ .Title }}</h1><p class="lede">{{ .Description }}</p></div>
-<section class="wrap" aria-label="Publication list"><div class="pubs">
+<section class="wrap" aria-labelledby="pl-h"><h2 id="pl-h" class="sr">Publication list</h2><div class="pubs">
 {{ range site.Data.cv.publications }}{{ partial "pub.html" . }}{{ end }}
 </div></section>
 {{ end }}
