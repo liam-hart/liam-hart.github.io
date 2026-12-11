@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Count privacy-relevant metadata in raster images, without printing any value.
+r"""Count privacy-relevant metadata in raster images, without printing any value.
 
 Usage:
     scan_image_metadata.py [--tsv OUT] PATH [PATH ...]
 
-Each PATH is an image file or a directory (walked for .jpg/.jpeg/.png/.webp/
-.gif/.tif/.tiff/.heic/.avif). With no PATH, reads newline-separated paths from
-stdin (for example `git ls-files -- '*.jpg' | scan_image_metadata.py`).
+Each PATH is an image file or a directory (walked for .jpg/.jpeg/.jpe/.jfif/
+.png/.webp/.gif/.tif/.tiff/.heic/.avif/.bmp/.ico, any case). With no PATH,
+reads newline-separated paths from stdin, for example:
+
+    git -c core.quotepath=false ls-files | grep -iE '\.(jpe?g|png|webp)$' \
+        | python3 -I scripts/scan_image_metadata.py
 
 Two independent readers are used per file:
 
@@ -23,22 +26,30 @@ Columns (counts per file):
   device     Make/Model/Lens*/Software/HostComputer/CreatorTool/UniqueCameraModel
   makernote  MakerNotes group or MakerNote* tag
   thumb      ThumbnailImage/PreviewImage/JpgFromRaw/OtherImage/MPImage*/ThumbnailTIFF
-  exif       tags in the EXIF family, excluding IFD0:Orientation
+  exif       tags in the EXIF family
   xmp        tags in the XMP family
   iptc       tags in the IPTC family
   residual   any other tag outside File/ExifTool/Composite/ICC_Profile/JFIF/
-             PNG-structural/RIFF/APP14 families, and outside EXIF:IFD0:Orientation
-  c_app      JPEG APPn segments other than APP0-JFIF, APP2-ICC, APP14-Adobe
+             PNG-structural/RIFF/APP14 families; exiftool read errors
+  c_app      JPEG APPn segments other than a bare 16-byte APP0-JFIF, APP2-ICC and
+             a bare 14-byte APP14-Adobe (every APP1, Exif or XMP, counts), and
+             any marker outside the standard baseline/progressive set
   c_com      JPEG COM segments
   c_trail    1 if bytes follow the JPEG EOI marker / PNG IEND / RIFF end
   c_text     PNG tEXt/zTXt/iTXt/eXIf/tIME chunks, WebP EXIF/XMP chunks
-  c_unknown  PNG/WebP ancillary chunks not in a known-harmless list
+  c_unknown  PNG/WebP ancillary chunks not in a known-harmless list, malformed
+             containers, unknown containers, malformed ICC profiles
+  c_icc      device-identifying ICC content, read from the container bytes:
+             mmod (display vendor/model/serial), ndin, vcgt, vcgp, dscm (display
+             name), meta tags; dmnd/dmdd and a non-zero header device model
+             unless the profile maker is IEC (the standard sRGB profile); and
+             cprt/desc text that is not a known vendor or colour-space string
 
-The ICC profile is kept on purpose and not counted; its descriptive tags are
-generic profile strings (ICC family), not device or owner tags.
+The colour-defining part of the ICC profile is kept on purpose; exiftool's
+ICC_Profile family is therefore not counted by name, and c_icc covers it.
+No orientation tag is kept either: none of the site's images needed one.
 
-Exit status: 0 if gps, location, serial, owner, makernote, thumb, xmp, iptc,
-residual and every c_* column are zero in every file; 1 otherwise; 2 on error.
+Exit status: 0 if every column is zero in every file; 1 otherwise; 2 on error.
 """
 import json
 import os
@@ -46,17 +57,15 @@ import re
 import struct
 import subprocess
 import sys
+import zlib
 
-EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".tif", ".tiff", ".heic", ".avif"}
+EXTS = {".jpg", ".jpeg", ".jpe", ".jfif", ".png", ".webp", ".gif", ".tif", ".tiff",
+        ".heic", ".avif", ".bmp", ".ico"}
 
 COLS = ["gps", "location", "serial", "owner", "device", "makernote", "thumb",
         "exif", "xmp", "iptc", "residual",
-        "c_app", "c_com", "c_trail", "c_text", "c_unknown"]
-# Columns that must be zero after stripping. "device" and "exif" are reported
-# for information: device names cannot survive with exif == 0 anyway.
-BLOCKING = ["gps", "location", "serial", "owner", "device", "makernote", "thumb",
-            "exif", "xmp", "iptc", "residual",
-            "c_app", "c_com", "c_trail", "c_text", "c_unknown"]
+        "c_app", "c_com", "c_trail", "c_text", "c_unknown", "c_icc"]
+BLOCKING = COLS  # every column must be zero
 
 RE_GPS = re.compile(r"gps", re.I)
 RE_LOC = re.compile(r"(^|[^a-z])(city|country|countrycode|province|state|"
@@ -90,8 +99,60 @@ WEBP_HARMLESS = {b"VP8 ", b"VP8L", b"VP8X", b"ALPH", b"ANIM", b"ANMF", b"ICCP"}
 WEBP_TEXT = {b"EXIF", b"XMP "}
 
 
+JPEG_STD = ({0xC0, 0xC1, 0xC2, 0xC3, 0xC4, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB,
+             0xCC, 0xCD, 0xCE, 0xCF, 0xDA, 0xDB, 0xDC, 0xDD})
+ICC_DEVICE_TAGS = {b"mmod", b"ndin", b"vcgt", b"vcgp", b"dscm", b"meta"}
+# cprt/desc text must be a generic vendor or colour-space string; anything else
+# (a person's name, a display name) is counted in c_icc. "c2" with "FB" or "IX" are the
+# desc/cprt of the compact sRGB profiles from Facebook and imgix.
+RE_ICC_TEXT = re.compile(r"^\s*(Copyright\s.*(Apple|Hewlett-Packard|IEC|International Color"
+                         r"|Adobe|Google|Microsoft|Facebook|Meta).*|"
+                         r"No copyright, use freely|Public Domain|CC0|FB|IX|c2|"
+                         r"sRGB.*|Display P3|Display profile|Adobe RGB.*|"
+                         r"Generic .*|IEC 61966.*|.*sRGB IEC61966-2\.1.*)\s*$", re.I)
+
+
+def icc_check(prof, c):
+    """Count device-identifying content in an ICC profile (names only)."""
+    if len(prof) < 132 or prof[36:40] != b"acsp":
+        c["c_unknown"] += 1
+        return
+    iec = prof[48:52] == b"IEC "
+    if prof[52:56] != b"\0\0\0\0" and not iec:
+        c["c_icc"] += 1
+    n = struct.unpack(">I", prof[128:132])[0]
+    if 132 + 12 * n > len(prof):
+        c["c_unknown"] += 1
+        return
+    for k in range(n):
+        sig, off, ln = struct.unpack(">4sII", prof[132 + 12 * k:144 + 12 * k])
+        if sig in ICC_DEVICE_TAGS or (sig in (b"dmnd", b"dmdd") and not iec):
+            c["c_icc"] += 1
+        if sig in (b"cprt", b"desc") and not RE_ICC_TEXT.search(_icc_text(prof[off:off + ln])):
+            c["c_icc"] += 1  # free text that is not a known profile vendor string
+
+
+def _icc_text(t):
+    """Decode an ICC text, textDescription or mluc element (never printed)."""
+    kind = t[:4]
+    if kind == b"text":
+        return t[8:].split(b"\0")[0].decode("latin1")
+    if kind == b"desc":
+        ln = struct.unpack(">I", t[8:12])[0]
+        return t[12:12 + ln].split(b"\0")[0].decode("latin1")
+    if kind == b"mluc":
+        cnt, rs = struct.unpack(">II", t[8:16])
+        out = []
+        for r in range(cnt):
+            ln, off = struct.unpack(">II", t[16 + rs * r + 4:16 + rs * r + 12])
+            out.append(t[off:off + ln].decode("utf-16-be", "replace"))
+        return " ".join(out)
+    return ""
+
+
 def container_counts(path):
-    c = {"c_app": 0, "c_com": 0, "c_trail": 0, "c_text": 0, "c_unknown": 0}
+    c = {"c_app": 0, "c_com": 0, "c_trail": 0, "c_text": 0, "c_unknown": 0,
+         "c_icc": 0}
     with open(path, "rb") as f:
         data = f.read()
     if data[:2] == b"\xff\xd8":
@@ -108,6 +169,7 @@ def container_counts(path):
 def _jpeg(d, c):
     i = 2
     n = len(d)
+    icc = {}
     while i + 2 <= n:
         if d[i] != 0xFF:
             c["c_unknown"] += 1
@@ -128,14 +190,17 @@ def _jpeg(d, c):
         body = d[i + 4:i + 2 + seglen]
         if 0xE0 <= m <= 0xEF:
             app = m - 0xE0
-            ok = ((app == 0 and body.startswith(b"JFIF\x00")) or
+            ok = ((app == 0 and body.startswith(b"JFIF\x00") and seglen == 16) or
                   (app == 2 and body.startswith(b"ICC_PROFILE\x00")) or
-                  (app == 14 and body.startswith(b"Adobe")) or
-                  (app == 1 and _orientation_only_exif(body)))
+                  (app == 14 and body.startswith(b"Adobe") and seglen == 14))
+            if app == 2 and ok:
+                icc[body[12]] = body[14:]
             if not ok:
                 c["c_app"] += 1
         elif m == 0xFE:
             c["c_com"] += 1
+        elif m not in JPEG_STD:
+            c["c_app"] += 1
         if m == 0xDA:  # start of scan: walk entropy data to EOI
             j = i + 2 + seglen
             while j + 1 < n:
@@ -148,31 +213,11 @@ def _jpeg(d, c):
     else:
         c["c_unknown"] += 1  # no EOI found
         return
+    if icc:
+        icc_check(b"".join(icc[k] for k in sorted(icc)), c)
     eoi = i + 2
     if d[eoi:].strip(b"\x00"):
         c["c_trail"] = 1
-
-
-def _orientation_only_exif(body):
-    """True if an APP1 Exif block holds IFD0 with only Orientation (0x0112)."""
-    if not body.startswith(b"Exif\x00\x00"):
-        return False
-    t = body[6:]
-    if t[:2] == b"II":
-        e = "<"
-    elif t[:2] == b"MM":
-        e = ">"
-    else:
-        return False
-    try:
-        off = struct.unpack(e + "I", t[4:8])[0]
-        cnt = struct.unpack(e + "H", t[off:off + 2])[0]
-        tags = [struct.unpack(e + "H", t[off + 2 + 12 * k:off + 4 + 12 * k])[0]
-                for k in range(cnt)]
-        nxt = struct.unpack(e + "I", t[off + 2 + 12 * cnt:off + 6 + 12 * cnt])[0]
-    except struct.error:
-        return False
-    return tags == [0x0112] and nxt == 0
 
 
 def _png(d, c):
@@ -182,6 +227,12 @@ def _png(d, c):
         ln = struct.unpack(">I", d[i:i + 4])[0]
         typ = d[i + 4:i + 8]
         i += 12 + ln
+        if typ == b"iCCP":
+            body = d[i - 4 - ln:i - 4]
+            try:
+                icc_check(zlib.decompress(body[body.index(b"\0") + 2:]), c)
+            except (ValueError, zlib.error):
+                c["c_unknown"] += 1
         if typ in PNG_TEXT:
             c["c_text"] += 1
         elif typ not in PNG_HARMLESS:
@@ -199,6 +250,8 @@ def _webp(d, c):
     while i + 8 <= min(riff_end, len(d)):
         typ = d[i:i + 4]
         ln = struct.unpack("<I", d[i + 4:i + 8])[0]
+        if typ == b"ICCP":
+            icc_check(d[i + 8:i + 8 + ln], c)
         if typ in WEBP_TEXT:
             c["c_text"] += 1
         elif typ not in WEBP_HARMLESS:
@@ -221,6 +274,8 @@ def exif_counts(paths):
         for rec in json.loads(p.stdout):
             src = rec.get("SourceFile")
             out[src] = classify(rec.keys())
+            if "ExifTool:ExifTool:Error" in rec:
+                out[src]["residual"] += 1  # exiftool could not read it
     return out
 
 
@@ -235,7 +290,6 @@ def classify(keys):
             continue
         if fam0 == "ICC_Profile":
             continue
-        is_orient = fam0 == "EXIF" and fam1 == "IFD0" and tag == "Orientation"
         hit = False
         if RE_GPS.search(tag) or fam1 == "GPS" or "GPS" in fam1:
             c["gps"] += 1; hit = True
@@ -251,13 +305,13 @@ def classify(keys):
             c["makernote"] += 1; hit = True
         if RE_THUMB.search(tag):
             c["thumb"] += 1; hit = True
-        if fam0 == "EXIF" and not is_orient:
+        if fam0 == "EXIF":
             c["exif"] += 1; hit = True
         if fam0 == "XMP":
             c["xmp"] += 1; hit = True
         if fam0 == "IPTC":
             c["iptc"] += 1; hit = True
-        if hit or is_orient:
+        if hit:
             continue
         if fam0 in ALLOWED_FAMILY0:
             continue
