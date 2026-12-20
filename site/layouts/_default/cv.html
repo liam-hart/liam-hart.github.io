@@ -3,7 +3,7 @@
 <div class="wrap pagehead">
   <h1>{{ .Title }}</h1>
   <p class="lede">{{ $pr.name }}, {{ $pr.role }}, {{ $pr.unit }}, {{ $pr.institution }}, {{ $pr.location }}.</p>
-  <p><a href="mailto:{{ $pr.email }}">{{ $pr.email }}</a></p>
+  <p class="cv-contact-line"><a href="mailto:{{ $pr.email }}">{{ $pr.email }}</a>{{ with $pr.cv_pdf }} <span class="no-print">· <a class="cv-pdf-link" href="{{ . | relURL }}" download>Download CV (PDF)</a></span>{{ end }}</p>
   <ul class="chips plain">{{ range $pr.links }}<li><a href="{{ .url }}" rel="me noopener">{{ .label }}</a></li>{{ end }}</ul>
   <nav class="jump" aria-label="On this page"><ul class="plain">
     {{ range slice (dict "i" "education" "n" "Education") (dict "i" "positions" "n" "Research experience") (dict "i" "pubs" "n" "Publications") (dict "i" "pres" "n" "Presentations") (dict "i" "teach" "n" "Teaching and mentoring") (dict "i" "certs" "n" "Certificates") (dict "i" "awards" "n" "Awards") (dict "i" "service" "n" "Service") (dict "i" "skills" "n" "Skills") }}<li><a href="#{{ .i }}">{{ .n }}</a></li>{{ end }}
@@ -12,7 +12,7 @@
 
 <div class="wrap cv">
 <section id="about" aria-labelledby="about-h"><h2 id="about-h">About</h2>{{ range $d.bio }}<p>{{ . }}</p>{{ end }}
-  <dl class="facts"><dt>Specialization</dt><dd>{{ delimit $d.interests.specialization ", " }}</dd><dt>Competence</dt><dd>{{ delimit $d.interests.competence ", " }}</dd><dt>Labs</dt><dd>{{ range $k, $l := $d.labs }}{{ if $k }}, {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end }}</dd></dl>
+  <dl class="facts"><dt>Specialization</dt><dd>{{ delimit $d.interests.specialization ", " }}</dd><dt>Competence</dt><dd>{{ delimit $d.interests.competence ", " }}</dd><dt>Labs</dt><dd>{{ range $k, $l := $d.labs }}{{ if $k }}, {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ with $l.advisor }} ({{ . }}){{ end }}{{ end }}</dd></dl>
 </section>
 
 <section id="education" aria-labelledby="education-h"><h2 id="education-h">Education</h2>

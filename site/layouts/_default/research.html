@@ -29,7 +29,7 @@
     </div>
     <div>
       <h2>Labs</h2>
-      <ul class="plain">{{ range $d.labs }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}</ul>
+      <ul class="plain">{{ range $d.labs }}<li><a href="{{ .url }}">{{ .name }}</a>{{ with .advisor }} — {{ . }}{{ end }}</li>{{ end }}</ul>
     </div>
   </div>
 </section>

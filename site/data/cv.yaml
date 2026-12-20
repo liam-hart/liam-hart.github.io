@@ -1,5 +1,5 @@
-# Public content for liam-hart.github.io, curated from the CV for public release.
-# Every page renders from this file. Other people appear only as published co-authors.
+# Public content for liam-hart.github.io, curated for public release.
+# Every page renders from this file.
 
 profile:
   name: Liam W. Hart
@@ -11,6 +11,7 @@ profile:
   email: lhart39@gatech.edu
   avatar: img/avatar.jpg
   avatar_alt: Portrait of Liam Hart
+  cv_pdf: files/Liam-Hart-CV.pdf
   tagline: I study how people remember the places and experiences of their lives, and how that memory changes with age.
   links:
     - label: Google Scholar
@@ -20,9 +21,13 @@ profile:
     - label: GitHub
       url: https://github.com/liam-hart
     - label: LinkedIn
-      url: https://www.linkedin.com/in/liam-hart-322124175/
+      url: https://www.linkedin.com/in/liam-w-hart/
     - label: OSF
       url: https://osf.io/4kx9t/
+    - label: X
+      url: https://x.com/Liam_hartt
+    - label: Mountain Project
+      url: https://www.mountainproject.com/user/201318969/liam-hart
 
 # Paragraphs for the home page / about section, in order.
 bio:
@@ -36,8 +41,10 @@ interests:
 
 labs:
   - name: Tran Memory Lab
+    advisor: Dr. Tammy Tran
     url: https://www.tammytranlab.com/
   - name: Janus Lab
+    advisor: Dr. Hsiao-Wen Liao
     url: https://sites.gatech.edu/liaolab/
 
 research_themes:
@@ -59,6 +66,8 @@ research_themes:
 
 # Dated public items, newest first.
 news:
+  - date: 2026-12
+    text: Awarded the 2027 Community Engagement Graduate Fellowship (Auyang Family Community Engagement Fellow, made possible by Google) through Georgia Tech's College of Sciences.
   - date: 2026-11
     text: Presented a poster on semantic breadth and autobiographical memory in old age at the 67th Annual Meeting of the Psychonomic Society in San Diego.
   - date: 2026-11
@@ -330,6 +339,10 @@ certificates:
 
 awards:
   fellowships:
+    - name: Community Engagement Graduate Fellowship
+      org: College of Sciences (C-PIES), Georgia Institute of Technology
+      years: 2027 – 2028
+      note: Made possible by Google; recognized as an Auyang Family Community Engagement Fellow
     - name: President's Fellowship
       org: Georgia Institute of Technology
       years: 2024 – 2028

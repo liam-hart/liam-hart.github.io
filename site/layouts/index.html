@@ -1,7 +1,10 @@
 {{ define "main" }}
 {{ $pr := site.Data.cv.profile }}{{ $i := site.Data.cv.interests }}
-<section class="hero">
-  <img class="hero-img" src="{{ "img/banner.jpg" | relURL }}" alt="" width="1400" height="1050" fetchpriority="high">
+<section class="hero" id="hero-stage">
+  <picture>
+    <source type="image/webp" srcset="{{ "img/banner-sm.webp" | relURL }} 760w, {{ "img/banner.webp" | relURL }} 1400w" sizes="100vw">
+    <img class="hero-img" src="{{ "img/banner.jpg" | relURL }}" alt="" width="1400" height="1050" fetchpriority="high" decoding="async">
+  </picture>
   <div class="hero-scrim"></div>
   <div class="scan-wrap">{{ partial "scanpath.html" . }}</div>
   <div class="wrap hero-in">
@@ -14,6 +17,11 @@
       <a class="btn" href="mailto:{{ $pr.email }}">Email</a>
     </p>
   </div>
+  <div class="scan-controls no-print" id="scan-controls" hidden>
+    <span class="mono scan-readout" id="scan-readout">9 fixations · move or click to trace</span>
+    <button type="button" class="scan-btn" id="scan-replay">Replay</button>
+    <button type="button" class="scan-btn" id="scan-clear">Clear</button>
+  </div>
 </section>
 
 <section class="wrap about" aria-labelledby="about-h">
@@ -24,7 +32,7 @@
     <dl class="facts">
       <dt>Specialization</dt><dd>{{ delimit $i.specialization ", " }}</dd>
       <dt>Competence</dt><dd>{{ delimit $i.competence ", " }}</dd>
-      <dt>Labs</dt><dd>{{ range $k, $l := site.Data.cv.labs }}{{ if $k }}, {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end }}</dd>
+      <dt>Labs</dt><dd>{{ range $k, $l := site.Data.cv.labs }}{{ if $k }}, {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ with $l.advisor }} ({{ . }}){{ end }}{{ end }}</dd>
     </dl>
   </div>
 </section>
