@@ -83,9 +83,11 @@ education:
   - degree: Ph.D., Psychology (Cognition and Brain Sciences)
     institution: Georgia Institute of Technology
     dates: 2024 – 2029 (expected)
+    note: "Advisor: Dr. Tammy Tran"
   - degree: M.S., Psychology (Adult Development and Aging)
     institution: Georgia Institute of Technology
     dates: 2024 – 2026
+    note: "Thesis: Gist-Based Compensation for Age-Related Episodic Decline in Emotional Autobiographical Memory: A Natural Language Analysis of Life's Highs and Lows. Advisor: Dr. Hsiao-Wen Liao."
   - degree: B.S., Psychology; minor in Applied Statistics
     institution: Grand Valley State University
     dates: 2018 – 2021
@@ -292,6 +294,11 @@ presentations:
     venue: Grand Valley State University Student Scholars Day
 
 teaching:
+  - role: Graduate Teaching Fellow
+    course: TA Development Academy
+    org: Center for Teaching and Learning, Georgia Institute of Technology
+    terms: "2026"
+    summary: Designed and led a workshop on ethical student AI use and responsible AI integration for teaching assistants.
   - role: Lab Instructor
     course: Cognitive Psychology (PSYC 4011)
     org: Georgia Institute of Technology
@@ -307,11 +314,6 @@ teaching:
     org: Georgia Institute of Technology
     terms: Spring 2025
     summary: Created course materials, graded assignments and held office hours.
-  - role: Graduate Teaching Fellow
-    course: TA Development Academy
-    org: Center for Teaching and Learning, Georgia Institute of Technology
-    terms: "2026"
-    summary: Designed and led a workshop on ethical student AI use and responsible AI integration for teaching assistants.
   - role: Peer Mentor
     course: Psych Friends
     org: Grand Valley State University
@@ -321,21 +323,24 @@ teaching:
 mentoring:
   title: Research Mentor, Tran Memory Lab
   dates: 2026 – present
-  summary: I mentor undergraduate and high school research assistants in a virtual reality and eye-tracking memory lab.
+  summary: I mentor undergraduate and high school research assistants and co-supervise graduate and specialist collaborators in a virtual reality and eye-tracking memory lab.
 
 certificates:
   - name: Tobii Eye Tracking Certification Program
     org: Tobii, Reston, VA
     year: "2026"
+  - name: CIRTL Associate Certificate
+    org: Center for the Integration of Research, Teaching & Learning
+    year: "2026"
   - name: Tech to Teaching Certificate
     org: Center for Teaching and Learning, Georgia Institute of Technology
-    year: 2025 – 2026 (expected)
+    year: 2025 – 2026
+  - name: Wilderness First Responder (WFR) & CPR/AED
+    org: Wilderness Medical Associates / Landmark Learning
+    year: 2025 – present
   - name: Deep Learning Certificate
     org: Neuromatch Academy
     year: "2025"
-  - name: CIRTL Associate Certificate
-    org: Center for the Integration of Research, Teaching & Learning
-    year: "2024"
 
 awards:
   fellowships:
@@ -420,9 +425,6 @@ service:
       - role: Steering Committee
         org: VRLandia, Georgia Institute of Technology
         years: 2026 –
-      - role: Advisory Board Member
-        org: Emerging Leaders Program, Georgia Institute of Technology
-        years: 2026 –
       - role: Panelist
         org: Psychology Association Graduate Student Panel
         years: "2025"
@@ -450,6 +452,9 @@ service:
         years: ""
   - group: Leadership
     items:
+      - role: Advisory Board Member
+        org: Emerging Leaders Program, Georgia Institute of Technology
+        years: 2026 –
       - role: Expedition Leader & Climbing Instructor
         org: Outdoor Recreation Georgia Tech
         years: 2025 –
@@ -472,6 +477,10 @@ skills:
   - name: Python
     detail: numpy, pandas, matplotlib, seaborn, scikit-learn, PyTorch, transformers
   - name: R
-    detail: tidyverse, lme4, stm
+    detail: tidyverse, lme4, mgcv, emmeans, stm
+  - name: Virtual reality & experiments
+    detail: Unity (C#), Unity Experiments Framework (UXF), OpenXR, PsychoPy, jsPsych
+  - name: Eye tracking
+    detail: Tobii SDK, HMD-integrated eye tracking, gaze calibration and validation
   - name: Data collection
     detail: Qualtrics, REDCap, Prolific
