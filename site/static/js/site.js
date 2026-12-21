@@ -152,7 +152,7 @@
       saccG.innerHTML = '';
       fixG.innerHTML = '';
       if (staticSvg) staticSvg.style.opacity = '0';
-      readout.textContent = '0 fixations · click hero to place';
+      readout.textContent = '0 fixations · click figure to place';
     });
   }
 })();

@@ -1,117 +1,152 @@
 {{ define "main" }}
-{{ $d := site.Data.cv }}{{ $pr := $d.profile }}{{ $i := $d.interests }}
-<section class="hero" id="hero-stage">
-  <picture>
-    <source type="image/webp" srcset="{{ "img/banner-sm.webp" | relURL }} 760w, {{ "img/banner.webp" | relURL }} 1400w" sizes="100vw">
-    <img class="hero-img" src="{{ "img/banner.jpg" | relURL }}" alt="" width="1400" height="1050" fetchpriority="high" decoding="async">
-  </picture>
-  <div class="hero-scrim"></div>
-  <div class="scan-wrap">{{ partial "scanpath.html" . }}</div>
-  <div class="wrap hero-in">
-    <p class="role">{{ $pr.role }}, {{ $pr.institution }}</p>
-    <h1>{{ $pr.name }}</h1>
-    <p class="tagline">{{ $pr.tagline }}</p>
-    <p class="btns">
-      <a class="btn primary" href="{{ "research/" | relURL }}">Research</a>
-      <a class="btn" href="{{ $pr.cv_pdf | relURL }}">CV (PDF)</a>
-      <a class="btn" href="mailto:{{ $pr.email }}">Email</a>
-    </p>
-  </div>
-  <div class="scan-controls no-print" id="scan-controls" hidden>
-    <span class="mono scan-readout" id="scan-readout">9 fixations · move or click to trace</span>
-    <button type="button" class="scan-btn" id="scan-replay">Replay</button>
-    <button type="button" class="scan-btn" id="scan-clear">Clear</button>
-  </div>
-</section>
+{{ $d := site.Data.cv }}{{ $pr := $d.profile }}
 
-<section class="wrap about" aria-labelledby="intro-h">
-  <img class="portrait" src="{{ $pr.avatar | relURL }}" alt="{{ $pr.avatar_alt }}" width="800" height="800" loading="lazy">
-  <div>
-    <p class="mono eyebrow">01 · Introduction</p>
-    <h2 id="intro-h">Introduction</h2>
-    {{ range $d.bio }}<p>{{ . }}</p>{{ end }}
-    <dl class="facts">
-      <dt>Specialization</dt><dd>{{ delimit $i.specialization ", " }}</dd>
-      <dt>Labs</dt><dd>{{ range $k, $l := $d.labs }}{{ if $k }}, {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ with $l.advisor }} ({{ . }}){{ end }}{{ end }}</dd>
-      <dt>Training</dt><dd>Ph.D. Student &amp; M.S. (2026), Georgia Tech · B.S., Grand Valley State</dd>
-    </dl>
-  </div>
-</section>
+<article class="wrap paper">
+  <header class="paper-head">
+    <p class="paper-meta"><span>Article</span><span aria-hidden="true">·</span><span>Cognitive Neuroscience &amp; Aging</span><span aria-hidden="true">·</span><span>{{ $pr.institution }}, {{ $pr.location }}</span></p>
+    <h1 class="paper-title">{{ $pr.tagline }}</h1>
+    <p class="byline"><strong>{{ $pr.name }}</strong><sup>1,2,✉</sup></p>
+    <ol class="affils plain">
+      {{ range $k, $l := $d.labs }}<li><sup>{{ add $k 1 }}</sup><a href="{{ $l.url }}">{{ $l.name }}</a>{{ with $l.advisor }} ({{ . }}){{ end }}, {{ $pr.unit }}, {{ $pr.institution }}.</li>{{ end }}
+      <li><sup>✉</sup>e-mail: <a href="mailto:{{ $pr.email }}">{{ $pr.email }}</a></li>
+    </ol>
+  </header>
 
-<section class="band" aria-labelledby="methods-h">
-  <div class="wrap">
-    <p class="mono eyebrow">02 · Methods</p>
-    <h2 id="methods-h">Methods</h2>
-    <p class="section-lede">I pair naturalistic virtual-reality environments and eye tracking with computational language modeling and multilevel statistics—keeping the questions close to everyday memory while keeping the measurements exact.</p>
-    {{ partial "themes.html" . }}
-    <p class="more"><a href="{{ "research/" | relURL }}">Methods, tools, and technical training →</a></p>
-  </div>
-</section>
+  <div class="paper-grid">
+    <div class="paper-body">
+      <section id="abstract" class="paper-sec abstract" aria-labelledby="abs-h">
+        <h2 id="abs-h">Abstract</h2>
+        <p>{{ index $d.bio 0 }} {{ index $d.bio 1 }}</p>
+      </section>
 
-<section class="wrap" aria-labelledby="results-h">
-  <p class="mono eyebrow">03 · Results</p>
-  <h2 id="results-h">Results</h2>
-  <div class="pubs">
-  {{ range $d.publications }}{{ partial "pub.html" . }}{{ end }}
-  </div>
-  <p class="more"><a href="{{ "publications/" | relURL }}">Publications</a> · <a href="{{ "talks/" | relURL }}">Talks &amp; posters</a></p>
+      <figure id="fig1" class="paper-fig">
+        <div class="fig-stage" id="hero-stage">
+          <picture>
+            <source type="image/webp" srcset="{{ "img/banner-sm.webp" | relURL }} 760w, {{ "img/banner.webp" | relURL }} 1400w" sizes="(max-width: 58rem) 100vw, 44rem">
+            <img class="fig-img" src="{{ "img/banner.jpg" | relURL }}" alt="Field photograph overlaid with an interactive visual scanpath trace" width="1400" height="1050" fetchpriority="high" decoding="async">
+          </picture>
+          <div class="fig-scrim" aria-hidden="true"></div>
+          <div class="scan-wrap">{{ partial "scanpath.html" . }}</div>
+        </div>
+        <div class="scan-controls no-print" id="scan-controls" hidden>
+          <span class="mono scan-readout" id="scan-readout">9 fixations · move or click image to trace</span>
+          <span class="scan-actions">
+            <button type="button" class="scan-btn" id="scan-replay">Replay</button>
+            <button type="button" class="scan-btn" id="scan-clear">Clear</button>
+          </span>
+        </div>
+        <figcaption><strong>Fig. 1 | Active visual exploration in naturalistic space.</strong> Move the pointer or click across the frame to record fixations and saccades; older fixations decay in opacity. In the Tran Memory Lab, I use eye tracking in immersive virtual reality to test how moment-to-moment visual sampling shapes episodic memory.</figcaption>
+      </figure>
 
-  <h3 class="subhead-rule">Selected recognition</h3>
-  <div class="recog-grid">
-  {{ range $d.recognition }}
-    <article class="recog">
-      <p class="mono when">{{ .years }}</p>
-      <h4>{{ .name }}</h4>
-      <p class="sub">{{ .org }}</p>
-      <p>{{ .note }}</p>
-    </article>
-  {{ end }}
-  </div>
+      <section id="introduction" class="paper-sec" aria-labelledby="intro-h">
+        <h2 id="intro-h">Introduction</h2>
+        <p>Human memory rarely unfolds in static, isolated trials. In everyday life, we move through rooms, shift our gaze across objects and landmarks, and weave what we notice into longer personal narratives. Understanding how those real-world memories form—and why they change across adulthood—requires paradigms that preserve naturalistic exploration without sacrificing experimental precision.</p>
+        <p>{{ index $d.bio 2 }}</p>
+      </section>
 
-  <h3 class="subhead-rule">Recent</h3>
-  {{ partial "news.html" . }}
-</section>
+      <section id="methods" class="paper-sec" aria-labelledby="methods-h">
+        <h2 id="methods-h">Methods</h2>
+        <p>My research combines immersive virtual reality, eye tracking, natural language processing, and multilevel modeling across three connected lines of work.</p>
+        {{ range $d.research_themes }}
+        <div class="method-item">
+          <h3><a href="{{ "research/" | relURL }}#{{ .id }}">{{ .title }}</a></h3>
+          <p>{{ .summary }}</p>
+        </div>
+        {{ end }}
+        <p class="inline-more"><a href="{{ "research/" | relURL }}">Full research program, apparatus, and technical training →</a></p>
+      </section>
 
-<section class="band" aria-labelledby="disc-h">
-  <div class="wrap">
-    <p class="mono eyebrow">04 · Discussion</p>
-    <h2 id="disc-h">Discussion</h2>
-    <div class="two">
-      <div>
-        <p>My doctoral work brings active visual exploration in immersive virtual reality together with cognitive aging—asking how the way people sample a space shapes what they bind and later remember, and how those mechanisms shift across adulthood.</p>
-        <p>Alongside research, I care deeply about clear teaching and hands-on mentoring: I lead cognitive psychology labs, train teaching assistants through Georgia Tech's Center for Teaching and Learning, mentor undergraduate and high school researchers in the Tran Memory Lab, and run VR demonstrations for local students.</p>
-        <p class="more"><a href="{{ "teaching/" | relURL }}">Teaching, mentoring &amp; community →</a></p>
-      </div>
-      <div>
-        <h3>Beyond the lab</h3>
-        <p>Outside psychology, I instruct climbing and lead expeditions with Outdoor Recreation Georgia Tech and hold Wilderness First Responder certification. Both climbing and cognitive science come down to the same habit: paying close attention to what is right in front of you.</p>
-        <p class="more"><a href="{{ $pr.cv_pdf | relURL }}">Full Curriculum Vitae (PDF) →</a></p>
-      </div>
+      <section id="results" class="paper-sec" aria-labelledby="results-h">
+        <h2 id="results-h">Results</h2>
+
+        <h3 class="sec-sub">Peer-reviewed publications</h3>
+        <div class="pubs">
+        {{ range $d.publications }}{{ partial "pub.html" . }}{{ end }}
+        </div>
+        <p class="inline-more"><a href="{{ "publications/" | relURL }}">Publications</a> · <a href="{{ "talks/" | relURL }}">Presentations &amp; posters</a></p>
+
+        <h3 class="sec-sub">Table 1 | Selected recognition</h3>
+        <div class="tbl-wrap">
+          <table class="jtable">
+            <thead><tr><th scope="col">Years</th><th scope="col">Award</th><th scope="col">Institution</th></tr></thead>
+            <tbody>
+            {{ range $d.recognition }}
+              <tr>
+                <td class="mono">{{ .years }}</td>
+                <td><strong>{{ .name }}</strong><br><span class="tbl-note">{{ .note }}</span></td>
+                <td>{{ .org }}</td>
+              </tr>
+            {{ end }}
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sec-sub">Recent milestones</h3>
+        <ul class="log plain">
+        {{ range $d.news }}
+          <li><span class="mono when">{{ .date }}</span><span>{{ .text }}</span></li>
+        {{ end }}
+        </ul>
+      </section>
+
+      <section id="discussion" class="paper-sec" aria-labelledby="disc-h">
+        <h2 id="disc-h">Discussion</h2>
+        <p>My doctoral program brings active visual sampling in virtual reality together with cognitive aging—testing how exploratory eye movements support object–location binding and how those mechanisms shift across adulthood. Alongside research, I teach cognitive psychology labs, train teaching assistants through Georgia Tech's Center for Teaching and Learning, mentor undergraduate and high school researchers in the Tran Memory Lab, and lead VR demonstrations for local students.</p>
+        <p>Outside psychology, I instruct climbing and lead expeditions with Outdoor Recreation Georgia Tech and hold Wilderness First Responder certification. <a href="{{ "teaching/" | relURL }}">Teaching, mentoring &amp; community →</a></p>
+      </section>
+
+      <section id="extended-data" class="paper-sec ext-data" aria-labelledby="ext-h">
+        <h2 id="ext-h">Extended Data</h2>
+        <p class="ext-cap"><strong>Extended Data Fig. 1 | Research and field trajectory (2018–present).</strong></p>
+        <ol class="traj plain">
+        {{ range $d.trajectory }}
+          <li>
+            <p class="mono when">{{ .dates }}</p>
+            <h3>{{ .place }}</h3>
+            <p class="sub">{{ .role }}</p>
+            <p>{{ .detail }}</p>
+          </li>
+        {{ end }}
+        </ol>
+      </section>
     </div>
-  </div>
-</section>
 
-<section class="wrap" aria-labelledby="traj-h">
-  <p class="mono eyebrow">Trajectory</p>
-  <h2 id="traj-h">How the path connects</h2>
-  <ol class="traj plain">
-  {{ range $d.trajectory }}
-    <li>
-      <p class="mono when">{{ .dates }}</p>
-      <h3>{{ .place }}</h3>
-      <p class="sub">{{ .role }}</p>
-      <p>{{ .detail }}</p>
-    </li>
-  {{ end }}
-  </ol>
-</section>
+    <aside class="paper-rail" aria-label="Article information">
+      <div class="rail-box author-card">
+        <img class="portrait" src="{{ $pr.avatar | relURL }}" alt="{{ $pr.avatar_alt }}" width="800" height="800" decoding="async">
+        <p class="rail-name">{{ $pr.name }}</p>
+        <p class="rail-role">{{ $pr.role }}<br>{{ $pr.institution }}</p>
+        <a class="btn-cv" href="{{ $pr.cv_pdf | relURL }}">Download CV (PDF)</a>
+        <p class="rail-mail"><a href="mailto:{{ $pr.email }}">{{ $pr.email }}</a></p>
+      </div>
 
-<section class="contact" aria-labelledby="contact-h">
-  <div class="wrap">
-    <h2 id="contact-h">Contact</h2>
-    <p><a class="big" href="mailto:{{ $pr.email }}">{{ $pr.email }}</a></p>
-    <p>{{ $pr.unit }}, {{ $pr.institution }}, {{ $pr.location }}</p>
-    <ul class="chips plain">{{ range $pr.links }}<li><a href="{{ .url }}" rel="me noopener">{{ .label }}</a></li>{{ end }}<li><a href="{{ $pr.cv_pdf | relURL }}">CV (PDF)</a></li></ul>
+      <nav class="rail-box" aria-label="Article sections">
+        <h2 class="rail-h">Sections</h2>
+        <ul class="rail-nav plain">
+          <li><a href="#abstract">Abstract</a></li>
+          <li><a href="#fig1">Fig. 1 · Visual sampling</a></li>
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#methods">Methods</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#discussion">Discussion</a></li>
+          <li><a href="#extended-data">Extended Data</a></li>
+        </ul>
+      </nav>
+
+      <div class="rail-box">
+        <h2 class="rail-h">Identifiers &amp; links</h2>
+        <ul class="rail-links plain">
+          {{ range $pr.links }}<li><a href="{{ .url }}" rel="me noopener">{{ .label }}</a></li>{{ end }}
+        </ul>
+      </div>
+
+      <div class="rail-box">
+        <h2 class="rail-h">Education</h2>
+        <ul class="rail-edu plain">
+          {{ range $d.education }}<li><strong>{{ .degree }}</strong><br><span class="sub">{{ .institution }} ({{ .dates }})</span></li>{{ end }}
+        </ul>
+      </div>
+    </aside>
   </div>
-</section>
+</article>
 {{ end }}
