@@ -7,17 +7,17 @@
 <article class="wrap paper">
   <nav class="crumb" aria-label="Breadcrumb">
     <ol class="plain">
-      <li><a href="{{ "/" | relURL }}">liam hart</a></li>
-      <li><a href="{{ "research/" | relURL }}">cognitive neuroscience</a></li>
-      <li><a href="{{ "publications/" | relURL }}">articles</a></li>
-      <li aria-current="page">article</li>
+      <li><a href="{{ "/" | relURL }}">georgia tech</a></li>
+      <li><a href="{{ "research/" | relURL }}">psychological &amp; brain sciences</a></li>
+      <li><a href="{{ "publications/" | relURL }}">cognition and brain sciences</a></li>
+      <li aria-current="page">liam hart</li>
     </ol>
   </nav>
 
   <header class="paper-head">
     <ul class="paper-meta plain">
-      <li>Article</li>
-      <li><span class="meta-oa">Open science</span></li>
+      <li>Ph.D. Student</li>
+      <li><a class="meta-oa" href="mailto:{{ $pr.email }}">Open to collaborations</a></li>
       <li>Updated: December 2026</li>
     </ul>
     <h1 class="paper-title">{{ $pr.tagline }}</h1>
@@ -27,18 +27,19 @@
     </p>
     <p class="cite-line">
       <em>{{ $pr.unit }}</em>, <strong>{{ $pr.institution }}</strong>, {{ $pr.location }} (2024–present) |
-      <a href="{{ $pr.cv_pdf | relURL }}">Cite / Download CV (PDF)</a>
+      <a href="https://scholar.google.com/citations?user=heRC7EQAAAAJ&hl=en" rel="me noopener">Google Scholar</a> |
+      <a href="https://orcid.org/0009-0000-2422-914X" rel="me noopener">ORCID</a>
     </p>
     <p class="affil-line">
       {{ range $k, $l := $d.labs }}{{ if $k }} | {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ with $l.advisor }} ({{ . }}){{ end }}{{ end }}
     </p>
     <p class="save-row">
-      <a class="save-link" href="{{ $pr.cv_pdf | relURL }}" download><svg width="13" height="16" viewBox="0 0 13 16" fill="none" aria-hidden="true"><path d="M1.5 1.5H11.5V14.5L6.5 11.2L1.5 14.5V1.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Save CV (PDF)</a>
+      <a class="save-link" href="https://doi.org/10.1007/s11251-024-09663-x" rel="noopener"><svg width="13" height="16" viewBox="0 0 13 16" fill="none" aria-hidden="true"><path d="M1.5 1.5H11.5V14.5L6.5 11.2L1.5 14.5V1.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Read latest first-author paper (2025)</a>
     </p>
     <ul class="metrics-inline plain">
       <li><a href="{{ "publications/" | relURL }}"><strong>{{ $pubCount }}</strong> Publications</a></li>
       <li><a href="{{ "talks/" | relURL }}"><strong>{{ $talkCount }}</strong> Presentations</a></li>
-      <li><a href="{{ $pr.cv_pdf | relURL }}"><strong>{{ $awardCount }}</strong> Awards &amp; grants</a></li>
+      <li><a href="#table1"><strong>{{ $awardCount }}</strong> Awards &amp; grants</a></li>
       <li><a href="{{ "research/" | relURL }}"><strong>{{ len $d.labs }}</strong> Labs</a></li>
     </ul>
   </header>
@@ -143,28 +144,28 @@
 
       <section id="author-information" class="paper-sec" aria-labelledby="auth-h">
         <h2 id="auth-h">Author information</h2>
-        <div class="author-grid">
-          <img class="portrait" src="{{ $pr.avatar | relURL }}" alt="{{ $pr.avatar_alt }}" width="800" height="800" decoding="async">
-          <div>
-            <h3 class="sec-sub">Affiliations &amp; correspondence</h3>
-            <p><strong>{{ $pr.name }}</strong> is a {{ $pr.role }} in the {{ $pr.unit }} at {{ $pr.institution }} ({{ $pr.location }}), working with {{ range $k, $l := $d.labs }}{{ if $k }} and {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ with $l.advisor }} ({{ . }}){{ end }}{{ end }}. Correspondence: <a href="mailto:{{ $pr.email }}">{{ $pr.email }}</a>.</p>
-            <h3 class="sec-sub">Education</h3>
-            <ul class="plain edu-list">
-              {{ range $d.education }}<li><strong>{{ .degree }}</strong>, {{ .institution }} ({{ .dates }})</li>{{ end }}
-            </ul>
-            <h3 class="sec-sub">Identifiers &amp; links</h3>
-            <p class="id-links">{{ range $k, $l := $pr.links }}{{ if $k }} | {{ end }}<a href="{{ $l.url }}" rel="me noopener">{{ $l.label }}</a>{{ end }}</p>
-          </div>
+        <div class="author-info">
+          <h3 class="sec-sub">Affiliations &amp; correspondence</h3>
+          <p><strong>{{ $pr.name }}</strong> is a {{ $pr.role }} in the {{ $pr.unit }} at {{ $pr.institution }} ({{ $pr.location }}), working with {{ range $k, $l := $d.labs }}{{ if $k }} and {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ with $l.advisor }} ({{ . }}){{ end }}{{ end }}. Correspondence: <a href="mailto:{{ $pr.email }}">{{ $pr.email }}</a>.</p>
+          <h3 class="sec-sub">Education</h3>
+          <ul class="plain edu-list">
+            {{ range $d.education }}<li><strong>{{ .degree }}</strong>, {{ .institution }} ({{ .dates }})</li>{{ end }}
+          </ul>
+          <h3 class="sec-sub">Identifiers &amp; links</h3>
+          <p class="id-links">{{ range $k, $l := $pr.links }}{{ if $k }} | {{ end }}<a href="{{ $l.url }}" rel="me noopener">{{ $l.label }}</a>{{ end }}</p>
         </div>
       </section>
 
       <section id="about-profile" class="paper-sec" aria-labelledby="about-h">
         <h2 id="about-h">About this profile</h2>
-        <p>Maintained as a living research profile alongside the standalone <a href="{{ $pr.cv_pdf | relURL }}">Curriculum Vitae (PDF)</a>. Open materials, code, and pre-registered protocols are linked via <a href="https://github.com/liam-hart" rel="me noopener">GitHub</a> and <a href="https://osf.io/4kx9t/" rel="me noopener">OSF</a>.</p>
+        <p>Maintained as a living research profile at {{ $pr.institution }}. Open materials, code, and pre-registered protocols are linked via <a href="https://github.com/liam-hart" rel="me noopener">GitHub</a> and <a href="https://osf.io/4kx9t/" rel="me noopener">OSF</a>.</p>
       </section>
     </div>
 
     <aside class="paper-rail" aria-label="Reading companion">
+      <div class="rail-profile">
+        <img class="portrait" src="{{ $pr.avatar | relURL }}" alt="{{ $pr.avatar_alt }}" width="800" height="800" decoding="async">
+      </div>
       <a class="btn-cv" href="{{ $pr.cv_pdf | relURL }}">Download CV (PDF)</a>
 
       <div class="rc" id="reading-companion">

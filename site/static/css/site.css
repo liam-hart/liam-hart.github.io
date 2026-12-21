@@ -175,15 +175,15 @@ section.wrap{padding-top:2.5rem;padding-bottom:1rem}
 @media (max-width:34rem){.traj{grid-template-columns:1fr}}
 
 /* author information closing section */
-.author-grid{display:grid;grid-template-columns:7.5rem 1fr;gap:1.5rem;align-items:start;font-family:var(--sans);font-size:.94rem;line-height:1.55}
-.author-grid .sec-sub:first-child{margin-top:0}
+.author-info{font-family:var(--sans);font-size:.94rem;line-height:1.55}
+.author-info .sec-sub:first-child{margin-top:0}
 .edu-list li{margin-bottom:.3rem}
 .id-links{margin:0}
-@media (max-width:34rem){.author-grid{grid-template-columns:1fr}}
 
 /* right-hand sticky Nature reading companion */
 .paper-rail{position:sticky;top:4.5rem;font:400 .9rem/1.45 var(--sans)}
 @media (max-width:58rem){.paper-rail{position:static}}
+.rail-profile{margin-bottom:.85rem}
 .portrait{width:7.5rem;height:7.5rem;object-fit:cover;border-radius:.2rem;border:1px solid var(--rule)}
 .btn-cv{display:block;text-align:center;background:var(--link);color:#fff;text-decoration:none;font:600 .92rem var(--sans);padding:.65rem 1rem;border-radius:.2rem;margin-bottom:1.1rem}
 .btn-cv:hover{background:var(--link-hover);color:#fff;text-decoration:none}
