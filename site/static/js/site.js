@@ -88,7 +88,7 @@
         fixG.appendChild(c);
       }
       if (customActive) {
-        readout.textContent = n + (n === 1 ? ' fixation' : ' fixations') + ' · live trace';
+        readout.textContent = n + (n === 1 ? ' fixation' : ' fixations') + ' | live trace';
       }
     }
 
@@ -143,7 +143,7 @@
           staticSvg = clone;
         }
       }
-      readout.textContent = '9 fixations · move or click to trace';
+      readout.textContent = '9 fixations | move or click image to trace';
     });
 
     clearBtn.addEventListener('click', function () {
@@ -152,7 +152,7 @@
       saccG.innerHTML = '';
       fixG.innerHTML = '';
       if (staticSvg) staticSvg.style.opacity = '0';
-      readout.textContent = '0 fixations · click figure to place';
+      readout.textContent = '0 fixations | click figure to place';
     });
   }
 })();

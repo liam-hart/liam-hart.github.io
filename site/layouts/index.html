@@ -1,15 +1,47 @@
 {{ define "main" }}
 {{ $d := site.Data.cv }}{{ $pr := $d.profile }}
+{{ $pubCount := len $d.publications }}
+{{ $talkCount := len $d.presentations }}
+{{ $awardCount := add (add (len $d.awards.fellowships) (len $d.awards.grants)) (len $d.awards.honors) }}
 
 <article class="wrap paper">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <ol class="plain">
+      <li><a href="{{ "/" | relURL }}">liam hart</a></li>
+      <li><a href="{{ "research/" | relURL }}">cognitive neuroscience</a></li>
+      <li><a href="{{ "publications/" | relURL }}">articles</a></li>
+      <li aria-current="page">article</li>
+    </ol>
+  </nav>
+
   <header class="paper-head">
-    <p class="paper-meta"><span>Article</span><span aria-hidden="true">·</span><span>Cognitive Neuroscience &amp; Aging</span><span aria-hidden="true">·</span><span>{{ $pr.institution }}, {{ $pr.location }}</span></p>
+    <ul class="paper-meta plain">
+      <li>Article</li>
+      <li class="meta-oa">Open science</li>
+      <li>Updated: December 2026</li>
+    </ul>
     <h1 class="paper-title">{{ $pr.tagline }}</h1>
-    <p class="byline"><strong>{{ $pr.name }}</strong><sup>1,2,✉</sup></p>
+    <p class="byline">
+      <strong>{{ $pr.name }}</strong><sup>1,2,✉</sup>,
+      {{ range $k, $l := $d.labs }}{{ if $k }} &amp; {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a><sup>{{ add $k 1 }}</sup>{{ end }}
+    </p>
+    <p class="cite-line">
+      <em>{{ $pr.unit }}</em>, {{ $pr.institution }}, {{ $pr.location }} (2024–present) |
+      <a href="{{ $pr.cv_pdf | relURL }}">Cite / Download CV (PDF)</a>
+    </p>
     <ol class="affils plain">
-      {{ range $k, $l := $d.labs }}<li><sup>{{ add $k 1 }}</sup><a href="{{ $l.url }}">{{ $l.name }}</a>{{ with $l.advisor }} ({{ . }}){{ end }}, {{ $pr.unit }}, {{ $pr.institution }}.</li>{{ end }}
+      {{ range $k, $l := $d.labs }}<li><sup>{{ add $k 1 }}</sup>{{ $l.name }}{{ with $l.advisor }} ({{ . }}){{ end }}, {{ $pr.institution }}.</li>{{ end }}
       <li><sup>✉</sup>e-mail: <a href="mailto:{{ $pr.email }}">{{ $pr.email }}</a></li>
     </ol>
+    <div class="metrics-bar">
+      <a class="btn-save" href="{{ $pr.cv_pdf | relURL }}" download>Save CV (PDF)</a>
+      <dl class="metrics">
+        <div><dt>Publications</dt><dd><a href="{{ "publications/" | relURL }}">{{ $pubCount }}</a></dd></div>
+        <div><dt>Presentations</dt><dd><a href="{{ "talks/" | relURL }}">{{ $talkCount }}</a></dd></div>
+        <div><dt>Awards &amp; grants</dt><dd><a href="{{ $pr.cv_pdf | relURL }}">{{ $awardCount }}</a></dd></div>
+        <div><dt>Labs</dt><dd><a href="{{ "research/" | relURL }}">{{ len $d.labs }}</a></dd></div>
+      </dl>
+    </div>
   </header>
 
   <div class="paper-grid">
@@ -29,7 +61,7 @@
           <div class="scan-wrap">{{ partial "scanpath.html" . }}</div>
         </div>
         <div class="scan-controls no-print" id="scan-controls" hidden>
-          <span class="mono scan-readout" id="scan-readout">9 fixations · move or click image to trace</span>
+          <span class="mono scan-readout" id="scan-readout">9 fixations | move or click image to trace</span>
           <span class="scan-actions">
             <button type="button" class="scan-btn" id="scan-replay">Replay</button>
             <button type="button" class="scan-btn" id="scan-clear">Clear</button>
@@ -63,7 +95,7 @@
         <div class="pubs">
         {{ range $d.publications }}{{ partial "pub.html" . }}{{ end }}
         </div>
-        <p class="inline-more"><a href="{{ "publications/" | relURL }}">Publications</a> · <a href="{{ "talks/" | relURL }}">Presentations &amp; posters</a></p>
+        <p class="inline-more"><a href="{{ "publications/" | relURL }}">Publications</a> | <a href="{{ "talks/" | relURL }}">Presentations &amp; posters</a></p>
 
         <h3 class="sec-sub">Table 1 | Selected recognition</h3>
         <div class="tbl-wrap">
@@ -124,7 +156,7 @@
         <h2 class="rail-h">Sections</h2>
         <ul class="rail-nav plain">
           <li><a href="#abstract">Abstract</a></li>
-          <li><a href="#fig1">Fig. 1 · Visual sampling</a></li>
+          <li><a href="#fig1">Fig. 1 | Visual sampling</a></li>
           <li><a href="#introduction">Introduction</a></li>
           <li><a href="#methods">Methods</a></li>
           <li><a href="#results">Results</a></li>
