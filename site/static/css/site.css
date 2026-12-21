@@ -184,7 +184,8 @@ section.wrap{padding-top:2.5rem;padding-bottom:1rem}
 .paper-rail{position:sticky;top:4.5rem;font:400 .9rem/1.45 var(--sans)}
 @media (max-width:58rem){.paper-rail{position:static}}
 .rail-profile{margin-bottom:.85rem}
-.portrait{width:7.5rem;height:7.5rem;object-fit:cover;border-radius:.2rem;border:1px solid var(--rule)}
+.portrait{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:.2rem;border:1px solid var(--rule)}
+@media (max-width:58rem){.portrait{max-width:14rem}}
 .btn-cv{display:block;text-align:center;background:var(--link);color:#fff;text-decoration:none;font:600 .92rem var(--sans);padding:.65rem 1rem;border-radius:.2rem;margin-bottom:1.1rem}
 .btn-cv:hover{background:var(--link-hover);color:#fff;text-decoration:none}
 

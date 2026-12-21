@@ -1,8 +1,10 @@
 {{ define "main" }}
 {{ $d := site.Data.cv }}{{ $pr := $d.profile }}
 {{ $pubCount := len $d.publications }}
-{{ $talkCount := len $d.presentations }}
-{{ $awardCount := add (add (len $d.awards.fellowships) (len $d.awards.grants)) (len $d.awards.honors) }}
+{{ $confCount := len (where $d.presentations "scope" "conference") }}
+{{ $fellowCount := len $d.awards.fellowships }}
+{{ $grantCount := len $d.awards.grants }}
+{{ $honorCount := len $d.awards.honors }}
 
 <article class="wrap paper">
   <nav class="crumb" aria-label="Breadcrumb">
@@ -38,9 +40,10 @@
     </p>
     <ul class="metrics-inline plain">
       <li><a href="{{ "publications/" | relURL }}"><strong>{{ $pubCount }}</strong> Publications</a></li>
-      <li><a href="{{ "talks/" | relURL }}"><strong>{{ $talkCount }}</strong> Presentations</a></li>
-      <li><a href="#table1"><strong>{{ $awardCount }}</strong> Awards &amp; grants</a></li>
-      <li><a href="{{ "research/" | relURL }}"><strong>{{ len $d.labs }}</strong> Labs</a></li>
+      <li><a href="{{ "talks/" | relURL }}"><strong>{{ $confCount }}</strong> Conference presentations</a></li>
+      <li><a href="#table1"><strong>{{ $fellowCount }}</strong> Fellowships</a></li>
+      <li><a href="#table1"><strong>{{ $grantCount }}</strong> Grants</a></li>
+      <li><a href="#table1"><strong>{{ $honorCount }}</strong> Honors</a></li>
     </ul>
   </header>
 
