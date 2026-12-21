@@ -97,7 +97,7 @@
         </div>
         <p class="inline-more"><a href="{{ "publications/" | relURL }}">Publications</a> | <a href="{{ "talks/" | relURL }}">Presentations &amp; posters</a></p>
 
-        <h3 class="sec-sub">Table 1 | Selected recognition</h3>
+        <h3 id="table1" class="sec-sub">Table 1 | Selected recognition</h3>
         <div class="tbl-wrap">
           <table class="jtable">
             <thead><tr><th scope="col">Years</th><th scope="col">Award</th><th scope="col">Institution</th></tr></thead>
@@ -141,42 +141,86 @@
         {{ end }}
         </ol>
       </section>
+
+      <section id="author-information" class="paper-sec" aria-labelledby="auth-h">
+        <h2 id="auth-h">Author information</h2>
+        <div class="author-grid">
+          <img class="portrait" src="{{ $pr.avatar | relURL }}" alt="{{ $pr.avatar_alt }}" width="800" height="800" decoding="async">
+          <div>
+            <h3 class="sec-sub">Affiliations &amp; correspondence</h3>
+            <p><strong>{{ $pr.name }}</strong> is a {{ $pr.role }} in the {{ $pr.unit }} at {{ $pr.institution }} ({{ $pr.location }}), working with {{ range $k, $l := $d.labs }}{{ if $k }} and {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ with $l.advisor }} ({{ . }}){{ end }}{{ end }}. Correspondence: <a href="mailto:{{ $pr.email }}">{{ $pr.email }}</a>.</p>
+            <h3 class="sec-sub">Education</h3>
+            <ul class="plain edu-list">
+              {{ range $d.education }}<li><strong>{{ .degree }}</strong>, {{ .institution }} ({{ .dates }})</li>{{ end }}
+            </ul>
+            <h3 class="sec-sub">Identifiers &amp; links</h3>
+            <p class="id-links">{{ range $k, $l := $pr.links }}{{ if $k }} | {{ end }}<a href="{{ $l.url }}" rel="me noopener">{{ $l.label }}</a>{{ end }}</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about-profile" class="paper-sec" aria-labelledby="about-h">
+        <h2 id="about-h">About this profile</h2>
+        <p>Maintained as a living research profile alongside the standalone <a href="{{ $pr.cv_pdf | relURL }}">Curriculum Vitae (PDF)</a>. Open materials, code, and pre-registered protocols are linked via <a href="https://github.com/liam-hart" rel="me noopener">GitHub</a> and <a href="https://osf.io/4kx9t/" rel="me noopener">OSF</a>.</p>
+      </section>
     </div>
 
-    <aside class="paper-rail" aria-label="Article information">
-      <div class="rail-box author-card">
-        <img class="portrait" src="{{ $pr.avatar | relURL }}" alt="{{ $pr.avatar_alt }}" width="800" height="800" decoding="async">
-        <p class="rail-name">{{ $pr.name }}</p>
-        <p class="rail-role">{{ $pr.role }}<br>{{ $pr.institution }}</p>
-        <a class="btn-cv" href="{{ $pr.cv_pdf | relURL }}">Download CV (PDF)</a>
-        <p class="rail-mail"><a href="mailto:{{ $pr.email }}">{{ $pr.email }}</a></p>
-      </div>
+    <aside class="paper-rail" aria-label="Reading companion">
+      <a class="btn-cv" href="{{ $pr.cv_pdf | relURL }}">Download CV (PDF)</a>
 
-      <nav class="rail-box" aria-label="Article sections">
-        <h2 class="rail-h">Sections</h2>
-        <ul class="rail-nav plain">
-          <li><a href="#abstract">Abstract</a></li>
-          <li><a href="#fig1">Fig. 1 | Visual sampling</a></li>
-          <li><a href="#introduction">Introduction</a></li>
-          <li><a href="#methods">Methods</a></li>
-          <li><a href="#results">Results</a></li>
-          <li><a href="#discussion">Discussion</a></li>
-          <li><a href="#extended-data">Extended Data</a></li>
+      <div class="rc" id="reading-companion">
+        <ul class="rc-tabs plain" role="tablist" aria-label="Reading companion tabs">
+          <li role="presentation"><button type="button" role="tab" id="tab-sections" aria-controls="tabpanel-sections" aria-selected="true" class="rc-tab rc-tab--active">Sections</button></li>
+          <li role="presentation"><button type="button" role="tab" id="tab-figures" aria-controls="tabpanel-figures" aria-selected="false" tabindex="-1" class="rc-tab">Figures</button></li>
+          <li role="presentation"><button type="button" role="tab" id="tab-references" aria-controls="tabpanel-references" aria-selected="false" tabindex="-1" class="rc-tab">References</button></li>
         </ul>
-      </nav>
 
-      <div class="rail-box">
-        <h2 class="rail-h">Identifiers &amp; links</h2>
-        <ul class="rail-links plain">
-          {{ range $pr.links }}<li><a href="{{ .url }}" rel="me noopener">{{ .label }}</a></li>{{ end }}
-        </ul>
-      </div>
+        <div id="tabpanel-sections" class="rc-panel" role="tabpanel" aria-labelledby="tab-sections">
+          <ul class="rc-sections plain">
+            <li class="rc-sec-item rc-sec-item--active"><a href="#abstract">Abstract</a></li>
+            <li class="rc-sec-item"><a href="#introduction">Introduction</a></li>
+            <li class="rc-sec-item"><a href="#methods">Methods</a></li>
+            <li class="rc-sec-item"><a href="#results">Results</a></li>
+            <li class="rc-sec-item"><a href="#discussion">Discussion</a></li>
+            <li class="rc-sec-item"><a href="#extended-data">Extended Data</a></li>
+            <li class="rc-sec-item"><a href="#author-information">Author information</a></li>
+            <li class="rc-sec-item"><a href="#about-profile">About this profile</a></li>
+          </ul>
+        </div>
 
-      <div class="rail-box">
-        <h2 class="rail-h">Education</h2>
-        <ul class="rail-edu plain">
-          {{ range $d.education }}<li><strong>{{ .degree }}</strong><br><span class="sub">{{ .institution }} ({{ .dates }})</span></li>{{ end }}
-        </ul>
+        <div id="tabpanel-figures" class="rc-panel" role="tabpanel" aria-labelledby="tab-figures" hidden>
+          <ul class="rc-figs plain">
+            <li class="rc-fig-item">
+              <p class="rc-fig-title"><strong>Fig. 1:</strong> Active visual exploration in naturalistic space.</p>
+              <img src="{{ "img/banner-sm.webp" | relURL }}" alt="Thumbnail of Fig. 1 visual exploration scene" width="760" height="570" loading="lazy">
+              <p class="rc-fig-links"><a href="#fig1">View in article</a> | <a href="{{ "research/" | relURL }}">Research page</a></p>
+            </li>
+            <li class="rc-fig-item">
+              <p class="rc-fig-title"><strong>Table 1:</strong> Selected recognition and fellowships.</p>
+              <p class="rc-fig-links"><a href="#table1">View in article</a></p>
+            </li>
+            <li class="rc-fig-item">
+              <p class="rc-fig-title"><strong>Extended Data Fig. 1:</strong> Research and field trajectory (2018–present).</p>
+              <p class="rc-fig-links"><a href="#extended-data">View in article</a></p>
+            </li>
+            <li class="rc-fig-item">
+              <p class="rc-fig-title"><strong>Posters &amp; slides:</strong> Conference posters and talk decks (2020–2026).</p>
+              <p class="rc-fig-links"><a href="{{ "talks/" | relURL }}">View presentations</a></p>
+            </li>
+          </ul>
+        </div>
+
+        <div id="tabpanel-references" class="rc-panel" role="tabpanel" aria-labelledby="tab-references" hidden>
+          <ol class="rc-refs">
+          {{ range $d.publications }}
+            <li class="rc-ref-item">
+              <p class="rc-ref-cite">{{ partial "authors.html" . }} {{ .title }}. <em>{{ .venue }}</em> {{ .details }} ({{ .year }}).</p>
+              <p class="rc-ref-links"><a href="https://doi.org/{{ .doi }}">Article</a> | <a href="{{ "publications/" | relURL }}">Publications</a></p>
+            </li>
+          {{ end }}
+          </ol>
+          <p class="rc-ref-more"><a href="{{ "talks/" | relURL }}">All {{ len $d.presentations }} presentations →</a></p>
+        </div>
       </div>
     </aside>
   </div>

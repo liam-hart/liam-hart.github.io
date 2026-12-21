@@ -155,4 +155,53 @@
       readout.textContent = '0 fixations | click figure to place';
     });
   }
+
+  /* Nature-style Reading Companion tabs + scroll-spy */
+  var rc = d.getElementById('reading-companion');
+  if (rc) {
+    var tabs = Array.prototype.slice.call(rc.querySelectorAll('[role="tab"]'));
+    var panels = Array.prototype.slice.call(rc.querySelectorAll('[role="tabpanel"]'));
+
+    function activateTab(tab, moveFocus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.classList.toggle('rc-tab--active', on);
+        if (on) t.removeAttribute('tabindex'); else t.setAttribute('tabindex', '-1');
+      });
+      var targetId = tab.getAttribute('aria-controls');
+      panels.forEach(function (p) { p.hidden = p.id !== targetId; });
+      if (moveFocus) tab.focus();
+    }
+
+    tabs.forEach(function (tab, idx) {
+      tab.addEventListener('click', function () { activateTab(tab, false); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); activateTab(next, true); }
+      });
+    });
+
+    var secLinks = Array.prototype.slice.call(rc.querySelectorAll('.rc-sec-item a'));
+    var secTargets = secLinks.map(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      return { el: d.getElementById(id), item: a.parentElement };
+    }).filter(function (x) { return x.el; });
+
+    if (secTargets.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          secTargets.forEach(function (t) {
+            t.item.classList.toggle('rc-sec-item--active', t.el === entry.target);
+          });
+        });
+      }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+      secTargets.forEach(function (t) { io.observe(t.el); });
+    }
+  }
 })();
