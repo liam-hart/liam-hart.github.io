@@ -129,7 +129,6 @@ publications:
     venue: Instructional Science
     details: 53(2), 151–172
     doi: 10.1007/s11251-024-09663-x
-    kind: Educational scholarship
   - id: wolfe2024verification
     authors: ["Wolfe, M. B.", "Williams, T. J.", "Denison, A. J.", "Hart, L. W."]
     me: 4
@@ -138,7 +137,6 @@ publications:
     venue: The Open Psychology Journal
     details: 17(1), e18743501351250
     doi: 10.2174/0118743501351250241129115353
-    kind: Empirical article
   - id: hart2023aging
     authors: ["Hart, L.", "Chen, J."]
     me: 1
@@ -147,7 +145,6 @@ publications:
     venue: Educational Gerontology
     details: 49(10), 894–904
     doi: 10.1080/03601277.2023.2178171
-    kind: Educational scholarship
 
 # Presentations, newest first. type: talk | poster. scope: conference | invited | institutional.
 # file: an already-public PDF from the current site, if one exists.
@@ -298,6 +295,7 @@ teaching:
     course: TA Development Academy
     org: Center for Teaching and Learning, Georgia Institute of Technology
     terms: "2026"
+    role_first: true
     summary: Designed and led a workshop on ethical student AI use and responsible AI integration for teaching assistants.
   - role: Lab Instructor
     course: Cognitive Psychology (PSYC 4011)
@@ -329,18 +327,60 @@ certificates:
   - name: Tobii Eye Tracking Certification Program
     org: Tobii, Reston, VA
     year: "2026"
+    domain: research
+    note: Three-day in-person certification covering eye-tracking foundations, data collection, and gaze analysis.
   - name: CIRTL Associate Certificate
     org: Center for the Integration of Research, Teaching & Learning
     year: "2026"
+    domain: teaching
+    note: Evidence-based STEM pedagogy, inclusive teaching, and teaching-as-research methodology.
   - name: Tech to Teaching Certificate
     org: Center for Teaching and Learning, Georgia Institute of Technology
     year: 2025 – 2026
+    domain: teaching
+    note: Multi-semester certification and capstone in evidence-based higher-education teaching.
   - name: Wilderness First Responder (WFR) & CPR/AED
     org: Wilderness Medical Associates / Landmark Learning
     year: 2025 – present
+    domain: outdoor
+    note: 80-hour certification in wilderness emergency medicine, trauma management, and field decision-making.
   - name: Deep Learning Certificate
     org: Neuromatch Academy
     year: "2025"
+    domain: research
+    note: Intensive 128-hour program covering deep learning and natural language processing.
+
+recognition:
+  - name: Community Engagement Graduate Fellowship
+    org: College of Sciences (C-PIES), Georgia Tech · made possible by Google
+    years: 2027 – 2028
+    note: Recognized as an Auyang Family Community Engagement Fellow.
+  - name: President's Fellowship
+    org: Georgia Institute of Technology
+    years: 2024 – 2028
+    note: Awarded to the top 10 percent of incoming doctoral students.
+  - name: Google Antigravity for Scientists
+    org: Google
+    years: 2026 – 2027
+    note: Selected for six months of upgraded frontier-model research access through May 2027.
+
+trajectory:
+  - dates: 2018 – 2021
+    place: Grand Valley State University
+    role: B.S., Psychology & Applied Statistics
+    detail: Studied belief change, argumentative writing, and service-learning interventions on attitudes toward aging; Psi Chi chapter president.
+  - dates: 2023 – 2024
+    place: Henry Ford Health
+    role: Research Coordinator
+    detail: Coordinated BRIGHT, a multi-site randomized controlled trial for body-image distress after head and neck cancer treatment.
+  - dates: 2024 – present
+    place: Georgia Institute of Technology
+    role: M.S. (2026) & Ph.D. Student in Psychology
+    detail: Building virtual-reality eye-tracking paradigms in the Tran Memory Lab and NLP life-story models in the Janus Lab.
+  - dates: 2025 – present
+    place: Outdoor Recreation Georgia Tech
+    role: Expedition Leader, Climbing Instructor & WFR
+    detail: Lead climbing trips, teach climbing, and hold Wilderness First Responder certification outside the lab.
 
 awards:
   fellowships:

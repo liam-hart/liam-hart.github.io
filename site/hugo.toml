@@ -26,10 +26,10 @@ enableRobotsTXT = true
   pageRef = "/talks"
   weight = 30
 [[menus.main]]
-  name = "Teaching"
+  name = "Teaching & Service"
   pageRef = "/teaching"
   weight = 40
 [[menus.main]]
-  name = "CV"
-  pageRef = "/cv"
+  name = "CV (PDF)"
+  url = "files/Liam-Hart-CV.pdf"
   weight = 50

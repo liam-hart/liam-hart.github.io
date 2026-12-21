@@ -1,24 +1,75 @@
 {{ define "main" }}
 {{ $d := site.Data.cv }}
 <div class="wrap pagehead"><h1>{{ .Title }}</h1><p class="lede">{{ .Description }}</p></div>
+
 <section class="wrap" aria-labelledby="te-h">
   <h2 id="te-h">Teaching</h2>
   <ul class="rows plain">
   {{ range $d.teaching }}
-    <li><span class="mono when">{{ .terms }}</span><div><h3>{{ .course }}</h3><p class="sub">{{ .role }}, {{ .org }}</p><p>{{ .summary }}</p></div></li>
+    <li>
+      <span class="mono when">{{ .terms }}</span>
+      <div>
+        {{ if .role_first }}
+        <h3>{{ .role }}</h3>
+        <p class="sub">{{ .course }}, {{ .org }}</p>
+        {{ else }}
+        <h3>{{ .course }}</h3>
+        <p class="sub">{{ .role }}, {{ .org }}</p>
+        {{ end }}
+        <p>{{ .summary }}</p>
+      </div>
+    </li>
   {{ end }}
   </ul>
 </section>
-<section class="band" aria-labelledby="me-h">
+
+<section class="band" aria-labelledby="ped-h">
   <div class="wrap">
-    <h2 id="me-h">Mentoring</h2>
-    <ul class="rows plain"><li><span class="mono when">{{ $d.mentoring.dates }}</span><div><h3>{{ $d.mentoring.title }}</h3><p>{{ $d.mentoring.summary }}</p></div></li></ul>
+    <h2 id="ped-h">Pedagogical credentials</h2>
+    <ul class="rows plain">
+    {{ range $d.certificates }}{{ if eq .domain "teaching" }}
+      <li><span class="mono when">{{ .year }}</span><div><h3>{{ .name }}</h3><p class="sub">{{ .org }}</p>{{ with .note }}<p>{{ . }}</p>{{ end }}</div></li>
+    {{ end }}{{ end }}
+    </ul>
   </div>
 </section>
-<section class="wrap" aria-labelledby="ce-h">
-  <h2 id="ce-h">Certificates</h2>
+
+<section class="wrap" aria-labelledby="me-h">
+  <h2 id="me-h">Mentoring</h2>
+  <ul class="rows plain"><li><span class="mono when">{{ $d.mentoring.dates }}</span><div><h3>{{ $d.mentoring.title }}</h3><p>{{ $d.mentoring.summary }}</p></div></li></ul>
+</section>
+
+<section class="band" aria-labelledby="sv-h">
+  <div class="wrap">
+    <h2 id="sv-h">Outreach &amp; academic service</h2>
+    {{ range $d.service }}
+      {{ if and (ne .group "Leadership") (ne .group "Memberships") }}
+      <h3 class="grp">{{ .group }}</h3>
+      <ul class="rows plain">
+      {{ range .items }}<li><span class="mono when">{{ .years }}</span><div><h4>{{ .role }}</h4><p class="sub">{{ .org }}</p></div></li>{{ end }}
+      </ul>
+      {{ end }}
+      {{ if eq .group "Leadership" }}
+      <h3 class="grp">Campus leadership</h3>
+      <ul class="rows plain">
+      {{ range .items }}{{ if not (in .org "Outdoor Recreation") }}<li><span class="mono when">{{ .years }}</span><div><h4>{{ .role }}</h4><p class="sub">{{ .org }}</p></div></li>{{ end }}{{ end }}
+      </ul>
+      {{ end }}
+    {{ end }}
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="out-h">
+  <h2 id="out-h">Outdoor leadership &amp; safety</h2>
   <ul class="rows plain">
-  {{ range $d.certificates }}<li><span class="mono when">{{ .year }}</span><div><h3>{{ .name }}</h3><p class="sub">{{ .org }}</p></div></li>{{ end }}
+  {{ range $d.service }}{{ if eq .group "Leadership" }}
+    {{ range .items }}{{ if in .org "Outdoor Recreation" }}
+      <li><span class="mono when">{{ .years }}</span><div><h3>{{ .role }}</h3><p class="sub">{{ .org }}</p></div></li>
+    {{ end }}{{ end }}
+  {{ end }}{{ end }}
+  {{ range $d.certificates }}{{ if eq .domain "outdoor" }}
+    <li><span class="mono when">{{ .year }}</span><div><h3>{{ .name }}</h3><p class="sub">{{ .org }}</p>{{ with .note }}<p>{{ . }}</p>{{ end }}</div></li>
+  {{ end }}{{ end }}
   </ul>
 </section>
 {{ end }}

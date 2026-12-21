@@ -5,7 +5,7 @@
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul>
         {{ range site.Menus.main }}
-        <li><a href="{{ .URL }}"{{ if $p.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        <li><a href="{{ .URL | relURL }}"{{ if $p.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
         {{ end }}
       </ul>
     </nav>

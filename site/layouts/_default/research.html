@@ -21,10 +21,13 @@
 <section class="band" aria-labelledby="m-h">
   <div class="wrap two">
     <div>
-      <h2 id="m-h">Areas and methods</h2>
+      <h2 id="m-h">Methods &amp; tools</h2>
       <dl class="facts">
         <dt>Specialization</dt><dd>{{ delimit $d.interests.specialization ", " }}</dd>
         <dt>Competence</dt><dd>{{ delimit $d.interests.competence ", " }}</dd>
+        {{ range $d.skills }}
+        <dt>{{ .name }}</dt><dd>{{ .detail }}</dd>
+        {{ end }}
       </dl>
     </div>
     <div>
@@ -32,5 +35,13 @@
       <ul class="plain">{{ range $d.labs }}<li><a href="{{ .url }}">{{ .name }}</a>{{ with .advisor }} — {{ . }}{{ end }}</li>{{ end }}</ul>
     </div>
   </div>
+</section>
+<section class="wrap" aria-labelledby="tr-h">
+  <h2 id="tr-h">Technical training</h2>
+  <ul class="rows plain">
+  {{ range $d.certificates }}{{ if eq .domain "research" }}
+    <li><span class="mono when">{{ .year }}</span><div><h3>{{ .name }}</h3><p class="sub">{{ .org }}</p>{{ with .note }}<p>{{ . }}</p>{{ end }}</div></li>
+  {{ end }}{{ end }}
+  </ul>
 </section>
 {{ end }}

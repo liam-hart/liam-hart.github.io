@@ -1,5 +1,5 @@
 ---
-title: "Teaching & Mentoring"
-description: "Courses taught, teaching fellowships and research mentoring."
+title: "Teaching & Service"
+description: "Courses taught, teaching fellowships, pedagogical credentials, mentoring, outreach, and outdoor leadership."
 layout: "teaching"
 ---

@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ $pr := site.Data.cv.profile }}{{ $i := site.Data.cv.interests }}
+{{ $d := site.Data.cv }}{{ $pr := $d.profile }}{{ $i := $d.interests }}
 <section class="hero" id="hero-stage">
   <picture>
     <source type="image/webp" srcset="{{ "img/banner-sm.webp" | relURL }} 760w, {{ "img/banner.webp" | relURL }} 1400w" sizes="100vw">
@@ -13,7 +13,7 @@
     <p class="tagline">{{ $pr.tagline }}</p>
     <p class="btns">
       <a class="btn primary" href="{{ "research/" | relURL }}">Research</a>
-      <a class="btn" href="{{ "cv/" | relURL }}">CV</a>
+      <a class="btn" href="{{ $pr.cv_pdf | relURL }}">CV (PDF)</a>
       <a class="btn" href="mailto:{{ $pr.email }}">Email</a>
     </p>
   </div>
@@ -24,38 +24,86 @@
   </div>
 </section>
 
-<section class="wrap about" aria-labelledby="about-h">
+<section class="wrap about" aria-labelledby="intro-h">
   <img class="portrait" src="{{ $pr.avatar | relURL }}" alt="{{ $pr.avatar_alt }}" width="800" height="800" loading="lazy">
   <div>
-    <h2 id="about-h">About</h2>
-    {{ range site.Data.cv.bio }}<p>{{ . }}</p>{{ end }}
+    <p class="mono eyebrow">01 · Introduction</p>
+    <h2 id="intro-h">Introduction</h2>
+    {{ range $d.bio }}<p>{{ . }}</p>{{ end }}
     <dl class="facts">
       <dt>Specialization</dt><dd>{{ delimit $i.specialization ", " }}</dd>
-      <dt>Competence</dt><dd>{{ delimit $i.competence ", " }}</dd>
-      <dt>Labs</dt><dd>{{ range $k, $l := site.Data.cv.labs }}{{ if $k }}, {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ with $l.advisor }} ({{ . }}){{ end }}{{ end }}</dd>
+      <dt>Labs</dt><dd>{{ range $k, $l := $d.labs }}{{ if $k }}, {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ with $l.advisor }} ({{ . }}){{ end }}{{ end }}</dd>
+      <dt>Training</dt><dd>Ph.D. Student &amp; M.S. (2026), Georgia Tech · B.S., Grand Valley State</dd>
     </dl>
   </div>
 </section>
 
-<section class="band" aria-labelledby="themes-h">
+<section class="band" aria-labelledby="methods-h">
   <div class="wrap">
-    <h2 id="themes-h">Research themes</h2>
+    <p class="mono eyebrow">02 · Methods</p>
+    <h2 id="methods-h">Methods</h2>
+    <p class="section-lede">I pair naturalistic virtual-reality environments and eye tracking with computational language modeling and multilevel statistics—keeping the questions close to everyday memory while keeping the measurements exact.</p>
     {{ partial "themes.html" . }}
-    <p class="more"><a href="{{ "research/" | relURL }}">More on the research page</a></p>
+    <p class="more"><a href="{{ "research/" | relURL }}">Methods, tools, and technical training →</a></p>
   </div>
 </section>
 
-<section class="wrap" aria-labelledby="recent-h">
-  <h2 id="recent-h">Recent</h2>
+<section class="wrap" aria-labelledby="results-h">
+  <p class="mono eyebrow">03 · Results</p>
+  <h2 id="results-h">Results</h2>
+  <div class="pubs">
+  {{ range $d.publications }}{{ partial "pub.html" . }}{{ end }}
+  </div>
+  <p class="more"><a href="{{ "publications/" | relURL }}">Publications</a> · <a href="{{ "talks/" | relURL }}">Talks &amp; posters</a></p>
+
+  <h3 class="subhead-rule">Selected recognition</h3>
+  <div class="recog-grid">
+  {{ range $d.recognition }}
+    <article class="recog">
+      <p class="mono when">{{ .years }}</p>
+      <h4>{{ .name }}</h4>
+      <p class="sub">{{ .org }}</p>
+      <p>{{ .note }}</p>
+    </article>
+  {{ end }}
+  </div>
+
+  <h3 class="subhead-rule">Recent</h3>
   {{ partial "news.html" . }}
 </section>
 
-<section class="wrap" aria-labelledby="sel-h">
-  <h2 id="sel-h">Selected publications</h2>
-  <div class="pubs">
-  {{ range site.Data.cv.publications }}{{ partial "pub.html" . }}{{ end }}
+<section class="band" aria-labelledby="disc-h">
+  <div class="wrap">
+    <p class="mono eyebrow">04 · Discussion</p>
+    <h2 id="disc-h">Discussion</h2>
+    <div class="two">
+      <div>
+        <p>My doctoral work brings active visual exploration in immersive virtual reality together with cognitive aging—asking how the way people sample a space shapes what they bind and later remember, and how those mechanisms shift across adulthood.</p>
+        <p>Alongside research, I care deeply about clear teaching and hands-on mentoring: I lead cognitive psychology labs, train teaching assistants through Georgia Tech's Center for Teaching and Learning, mentor undergraduate and high school researchers in the Tran Memory Lab, and run VR demonstrations for local students.</p>
+        <p class="more"><a href="{{ "teaching/" | relURL }}">Teaching, mentoring &amp; community →</a></p>
+      </div>
+      <div>
+        <h3>Beyond the lab</h3>
+        <p>Outside psychology, I instruct climbing and lead expeditions with Outdoor Recreation Georgia Tech and hold Wilderness First Responder certification. Both climbing and cognitive science come down to the same habit: paying close attention to what is right in front of you.</p>
+        <p class="more"><a href="{{ $pr.cv_pdf | relURL }}">Full Curriculum Vitae (PDF) →</a></p>
+      </div>
+    </div>
   </div>
-  <p class="more"><a href="{{ "publications/" | relURL }}">All publications</a></p>
+</section>
+
+<section class="wrap" aria-labelledby="traj-h">
+  <p class="mono eyebrow">Trajectory</p>
+  <h2 id="traj-h">How the path connects</h2>
+  <ol class="traj plain">
+  {{ range $d.trajectory }}
+    <li>
+      <p class="mono when">{{ .dates }}</p>
+      <h3>{{ .place }}</h3>
+      <p class="sub">{{ .role }}</p>
+      <p>{{ .detail }}</p>
+    </li>
+  {{ end }}
+  </ol>
 </section>
 
 <section class="contact" aria-labelledby="contact-h">
@@ -63,7 +111,7 @@
     <h2 id="contact-h">Contact</h2>
     <p><a class="big" href="mailto:{{ $pr.email }}">{{ $pr.email }}</a></p>
     <p>{{ $pr.unit }}, {{ $pr.institution }}, {{ $pr.location }}</p>
-    <ul class="chips plain">{{ range $pr.links }}<li><a href="{{ .url }}" rel="me noopener">{{ .label }}</a></li>{{ end }}</ul>
+    <ul class="chips plain">{{ range $pr.links }}<li><a href="{{ .url }}" rel="me noopener">{{ .label }}</a></li>{{ end }}<li><a href="{{ $pr.cv_pdf | relURL }}">CV (PDF)</a></li></ul>
   </div>
 </section>
 {{ end }}
