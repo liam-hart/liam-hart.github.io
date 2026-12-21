@@ -17,31 +17,30 @@
   <header class="paper-head">
     <ul class="paper-meta plain">
       <li>Article</li>
-      <li class="meta-oa">Open science</li>
+      <li><span class="meta-oa">Open science</span></li>
       <li>Updated: December 2026</li>
     </ul>
     <h1 class="paper-title">{{ $pr.tagline }}</h1>
     <p class="byline">
-      <strong>{{ $pr.name }}</strong><sup>1,2,✉</sup>,
-      {{ range $k, $l := $d.labs }}{{ if $k }} &amp; {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a><sup>{{ add $k 1 }}</sup>{{ end }}
+      <a href="#author-information">{{ $pr.name }}</a>
+      <a class="mail-ico" href="mailto:{{ $pr.email }}" aria-label="Email {{ $pr.name }}"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true"><rect x="1" y="1" width="16" height="12" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 2L9 8L16.5 2" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a>
     </p>
     <p class="cite-line">
-      <em>{{ $pr.unit }}</em>, {{ $pr.institution }}, {{ $pr.location }} (2024–present) |
+      <em>{{ $pr.unit }}</em>, <strong>{{ $pr.institution }}</strong>, {{ $pr.location }} (2024–present) |
       <a href="{{ $pr.cv_pdf | relURL }}">Cite / Download CV (PDF)</a>
     </p>
-    <ol class="affils plain">
-      {{ range $k, $l := $d.labs }}<li><sup>{{ add $k 1 }}</sup>{{ $l.name }}{{ with $l.advisor }} ({{ . }}){{ end }}, {{ $pr.institution }}.</li>{{ end }}
-      <li><sup>✉</sup>e-mail: <a href="mailto:{{ $pr.email }}">{{ $pr.email }}</a></li>
-    </ol>
-    <div class="metrics-bar">
-      <a class="btn-save" href="{{ $pr.cv_pdf | relURL }}" download>Save CV (PDF)</a>
-      <dl class="metrics">
-        <div><dt>Publications</dt><dd><a href="{{ "publications/" | relURL }}">{{ $pubCount }}</a></dd></div>
-        <div><dt>Presentations</dt><dd><a href="{{ "talks/" | relURL }}">{{ $talkCount }}</a></dd></div>
-        <div><dt>Awards &amp; grants</dt><dd><a href="{{ $pr.cv_pdf | relURL }}">{{ $awardCount }}</a></dd></div>
-        <div><dt>Labs</dt><dd><a href="{{ "research/" | relURL }}">{{ len $d.labs }}</a></dd></div>
-      </dl>
-    </div>
+    <p class="affil-line">
+      {{ range $k, $l := $d.labs }}{{ if $k }} | {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ with $l.advisor }} ({{ . }}){{ end }}{{ end }}
+    </p>
+    <p class="save-row">
+      <a class="save-link" href="{{ $pr.cv_pdf | relURL }}" download><svg width="13" height="16" viewBox="0 0 13 16" fill="none" aria-hidden="true"><path d="M1.5 1.5H11.5V14.5L6.5 11.2L1.5 14.5V1.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Save CV (PDF)</a>
+    </p>
+    <ul class="metrics-inline plain">
+      <li><a href="{{ "publications/" | relURL }}"><strong>{{ $pubCount }}</strong> Publications</a></li>
+      <li><a href="{{ "talks/" | relURL }}"><strong>{{ $talkCount }}</strong> Presentations</a></li>
+      <li><a href="{{ $pr.cv_pdf | relURL }}"><strong>{{ $awardCount }}</strong> Awards &amp; grants</a></li>
+      <li><a href="{{ "research/" | relURL }}"><strong>{{ len $d.labs }}</strong> Labs</a></li>
+    </ul>
   </header>
 
   <div class="paper-grid">
