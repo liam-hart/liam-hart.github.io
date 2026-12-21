@@ -1,0 +1,5 @@
+<ol class="timeline plain">
+{{ range site.Data.cv.news }}
+  <li><span class="mono when">{{ partial "date.html" .date }}</span><span>{{ .text }}</span></li>
+{{ end }}
+</ol>

@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{ $d := site.Data.cv }}{{ $pr := $d.profile }}
+<div class="wrap pagehead">
+  <h1>{{ .Title }}</h1>
+  <p class="lede">The complete academic record is maintained as a standalone LaTeX PDF. Curated highlights live across the site.</p>
+</div>
+
+<section class="wrap" aria-labelledby="cv-dl-h">
+  <div class="cv-card">
+    <h2 id="cv-dl-h">Download Curriculum Vitae</h2>
+    <p>Includes full education, research experience, publications, presentations, teaching, awards, technical skills, and academic service.</p>
+    <p class="btns">
+      <a class="btn primary" href="{{ $pr.cv_pdf | relURL }}">Open CV (PDF)</a>
+      <a class="btn btn-dark" href="{{ $pr.cv_pdf | relURL }}" download>Download PDF</a>
+    </p>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="edu-h">
+  <h2 id="edu-h">Education</h2>
+  <ul class="rows plain">
+  {{ range $d.education }}
+    <li><span class="mono when">{{ .dates }}</span><div><h3>{{ .degree }}</h3><p class="sub">{{ .institution }}</p>{{ with .note }}<p>{{ . }}</p>{{ end }}</div></li>
+  {{ end }}
+  </ul>
+</section>
+{{ end }}

@@ -1,0 +1,1 @@
+{{- $s := printf "%v" . -}}{{- $t := printf "%s-01" (substr $s 0 7) | time -}}{{ $t.Format "Jan 2006" }}

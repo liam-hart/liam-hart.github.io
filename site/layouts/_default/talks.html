@@ -1,0 +1,26 @@
+{{ define "main" }}
+<div class="wrap pagehead"><h1>{{ .Title }}</h1><p class="lede">{{ .Description }}</p>
+<div class="filters" id="filters" hidden role="group" aria-label="Filter presentations">
+  <button type="button" data-f="all" aria-pressed="true">All</button>
+  <button type="button" data-f="talk" aria-pressed="false">Talks</button>
+  <button type="button" data-f="poster" aria-pressed="false">Posters</button>
+</div></div>
+<section class="wrap" aria-label="Presentation list">
+<div class="grid">
+{{ range site.Data.cv.presentations }}
+  {{ $t := .type }}{{ $slug := "" }}{{ with .file }}{{ $slug = path.Base . | strings.TrimSuffix ".pdf" }}{{ end }}
+  {{ $img := printf "img/posters/%s.jpg" $slug }}
+  {{ $has := and $slug (fileExists (printf "static/%s" $img)) }}
+  <article class="pcard" id="{{ .id }}" data-type="{{ .type }}">
+    {{ if $has }}<a class="thumb" href="{{ .file | relURL }}"><img src="{{ $img | relURL }}" alt="Poster: {{ .title }}" loading="lazy" width="1400" height="800"></a>{{ else }}<div class="typo" aria-hidden="true"><span>{{ .year }}</span></div>{{ end }}
+    <div class="pbody">
+      <p class="mono kind">{{ .year }} · {{ if eq .type "poster" }}Poster{{ else }}Talk{{ end }} · {{ .scope }}</p>
+      <h2>{{ .title }}</h2>
+      <p class="authors">{{ partial "authors.html" . }}</p>
+      <p class="venue">{{ .venue }}</p>
+      {{ with .file }}<p class="meta"><a href="{{ . | relURL }}">{{ if eq $t "poster" }}Poster (PDF){{ else }}Slides (PDF){{ end }}</a></p>{{ end }}
+    </div>
+  </article>
+{{ end }}
+</div></section>
+{{ end }}

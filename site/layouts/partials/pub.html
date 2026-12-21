@@ -1,0 +1,9 @@
+<article class="pub">
+  <p class="mono yr">{{ .year }}</p>
+  <div>
+    <h3>{{ .title }}</h3>
+    <p class="authors">{{ partial "authors.html" . }}</p>
+    <p class="venue"><em>{{ .venue }}</em>, {{ .details }}</p>
+    <p class="meta mono"><a href="https://doi.org/{{ .doi }}">DOI {{ .doi }}</a></p>
+  </div>
+</article>

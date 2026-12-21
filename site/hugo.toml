@@ -1,0 +1,35 @@
+# Shared Hugo config for the US-09 redesign candidates. A design may add [params.design]
+# keys and its own layouts/ and assets/, but must not change content or data.
+baseURL = "https://liam-hart.github.io/"
+languageCode = "en-us"
+title = "Liam W. Hart"
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
+
+[params]
+  description = "Liam W. Hart is a Ph.D. student in Psychology at Georgia Tech studying episodic memory, real-world memory and cognitive aging with eye tracking, virtual reality and natural language processing."
+  author = "Liam W. Hart"
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[[menus.main]]
+  name = "Research"
+  pageRef = "/research"
+  weight = 10
+[[menus.main]]
+  name = "Publications"
+  pageRef = "/publications"
+  weight = 20
+[[menus.main]]
+  name = "Presentations"
+  pageRef = "/talks"
+  weight = 30
+[[menus.main]]
+  name = "Teaching & Service"
+  pageRef = "/teaching"
+  weight = 40
+[[menus.main]]
+  name = "CV (PDF)"
+  url = "files/Liam-Hart-CV.pdf"
+  weight = 50

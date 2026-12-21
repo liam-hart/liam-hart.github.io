@@ -1,0 +1,152 @@
+{{ define "main" }}
+{{ $d := site.Data.cv }}{{ $pr := $d.profile }}
+
+<article class="wrap paper">
+  <header class="paper-head">
+    <p class="paper-meta"><span>Article</span><span aria-hidden="true">·</span><span>Cognitive Neuroscience &amp; Aging</span><span aria-hidden="true">·</span><span>{{ $pr.institution }}, {{ $pr.location }}</span></p>
+    <h1 class="paper-title">{{ $pr.tagline }}</h1>
+    <p class="byline"><strong>{{ $pr.name }}</strong><sup>1,2,✉</sup></p>
+    <ol class="affils plain">
+      {{ range $k, $l := $d.labs }}<li><sup>{{ add $k 1 }}</sup><a href="{{ $l.url }}">{{ $l.name }}</a>{{ with $l.advisor }} ({{ . }}){{ end }}, {{ $pr.unit }}, {{ $pr.institution }}.</li>{{ end }}
+      <li><sup>✉</sup>e-mail: <a href="mailto:{{ $pr.email }}">{{ $pr.email }}</a></li>
+    </ol>
+  </header>
+
+  <div class="paper-grid">
+    <div class="paper-body">
+      <section id="abstract" class="paper-sec abstract" aria-labelledby="abs-h">
+        <h2 id="abs-h">Abstract</h2>
+        <p>{{ index $d.bio 0 }} {{ index $d.bio 1 }}</p>
+      </section>
+
+      <figure id="fig1" class="paper-fig">
+        <div class="fig-stage" id="hero-stage">
+          <picture>
+            <source type="image/webp" srcset="{{ "img/banner-sm.webp" | relURL }} 760w, {{ "img/banner.webp" | relURL }} 1400w" sizes="(max-width: 58rem) 100vw, 44rem">
+            <img class="fig-img" src="{{ "img/banner.jpg" | relURL }}" alt="Field photograph overlaid with an interactive visual scanpath trace" width="1400" height="1050" fetchpriority="high" decoding="async">
+          </picture>
+          <div class="fig-scrim" aria-hidden="true"></div>
+          <div class="scan-wrap">{{ partial "scanpath.html" . }}</div>
+        </div>
+        <div class="scan-controls no-print" id="scan-controls" hidden>
+          <span class="mono scan-readout" id="scan-readout">9 fixations · move or click image to trace</span>
+          <span class="scan-actions">
+            <button type="button" class="scan-btn" id="scan-replay">Replay</button>
+            <button type="button" class="scan-btn" id="scan-clear">Clear</button>
+          </span>
+        </div>
+        <figcaption><strong>Fig. 1 | Active visual exploration in naturalistic space.</strong> Move the pointer or click across the frame to record fixations and saccades; older fixations decay in opacity. In the Tran Memory Lab, I use eye tracking in immersive virtual reality to test how moment-to-moment visual sampling shapes episodic memory.</figcaption>
+      </figure>
+
+      <section id="introduction" class="paper-sec" aria-labelledby="intro-h">
+        <h2 id="intro-h">Introduction</h2>
+        <p>Human memory rarely unfolds in static, isolated trials. In everyday life, we move through rooms, shift our gaze across objects and landmarks, and weave what we notice into longer personal narratives. Understanding how those real-world memories form—and why they change across adulthood—requires paradigms that preserve naturalistic exploration without sacrificing experimental precision.</p>
+        <p>{{ index $d.bio 2 }}</p>
+      </section>
+
+      <section id="methods" class="paper-sec" aria-labelledby="methods-h">
+        <h2 id="methods-h">Methods</h2>
+        <p>My research combines immersive virtual reality, eye tracking, natural language processing, and multilevel modeling across three connected lines of work.</p>
+        {{ range $d.research_themes }}
+        <div class="method-item">
+          <h3><a href="{{ "research/" | relURL }}#{{ .id }}">{{ .title }}</a></h3>
+          <p>{{ .summary }}</p>
+        </div>
+        {{ end }}
+        <p class="inline-more"><a href="{{ "research/" | relURL }}">Full research program, apparatus, and technical training →</a></p>
+      </section>
+
+      <section id="results" class="paper-sec" aria-labelledby="results-h">
+        <h2 id="results-h">Results</h2>
+
+        <h3 class="sec-sub">Peer-reviewed publications</h3>
+        <div class="pubs">
+        {{ range $d.publications }}{{ partial "pub.html" . }}{{ end }}
+        </div>
+        <p class="inline-more"><a href="{{ "publications/" | relURL }}">Publications</a> · <a href="{{ "talks/" | relURL }}">Presentations &amp; posters</a></p>
+
+        <h3 class="sec-sub">Table 1 | Selected recognition</h3>
+        <div class="tbl-wrap">
+          <table class="jtable">
+            <thead><tr><th scope="col">Years</th><th scope="col">Award</th><th scope="col">Institution</th></tr></thead>
+            <tbody>
+            {{ range $d.recognition }}
+              <tr>
+                <td class="mono">{{ .years }}</td>
+                <td><strong>{{ .name }}</strong><br><span class="tbl-note">{{ .note }}</span></td>
+                <td>{{ .org }}</td>
+              </tr>
+            {{ end }}
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sec-sub">Recent milestones</h3>
+        <ul class="log plain">
+        {{ range $d.news }}
+          <li><span class="mono when">{{ .date }}</span><span>{{ .text }}</span></li>
+        {{ end }}
+        </ul>
+      </section>
+
+      <section id="discussion" class="paper-sec" aria-labelledby="disc-h">
+        <h2 id="disc-h">Discussion</h2>
+        <p>My doctoral program brings active visual sampling in virtual reality together with cognitive aging—testing how exploratory eye movements support object–location binding and how those mechanisms shift across adulthood. Alongside research, I teach cognitive psychology labs, train teaching assistants through Georgia Tech's Center for Teaching and Learning, mentor undergraduate and high school researchers in the Tran Memory Lab, and lead VR demonstrations for local students.</p>
+        <p>Outside psychology, I instruct climbing and lead expeditions with Outdoor Recreation Georgia Tech and hold Wilderness First Responder certification. <a href="{{ "teaching/" | relURL }}">Teaching, mentoring &amp; community →</a></p>
+      </section>
+
+      <section id="extended-data" class="paper-sec ext-data" aria-labelledby="ext-h">
+        <h2 id="ext-h">Extended Data</h2>
+        <p class="ext-cap"><strong>Extended Data Fig. 1 | Research and field trajectory (2018–present).</strong></p>
+        <ol class="traj plain">
+        {{ range $d.trajectory }}
+          <li>
+            <p class="mono when">{{ .dates }}</p>
+            <h3>{{ .place }}</h3>
+            <p class="sub">{{ .role }}</p>
+            <p>{{ .detail }}</p>
+          </li>
+        {{ end }}
+        </ol>
+      </section>
+    </div>
+
+    <aside class="paper-rail" aria-label="Article information">
+      <div class="rail-box author-card">
+        <img class="portrait" src="{{ $pr.avatar | relURL }}" alt="{{ $pr.avatar_alt }}" width="800" height="800" decoding="async">
+        <p class="rail-name">{{ $pr.name }}</p>
+        <p class="rail-role">{{ $pr.role }}<br>{{ $pr.institution }}</p>
+        <a class="btn-cv" href="{{ $pr.cv_pdf | relURL }}">Download CV (PDF)</a>
+        <p class="rail-mail"><a href="mailto:{{ $pr.email }}">{{ $pr.email }}</a></p>
+      </div>
+
+      <nav class="rail-box" aria-label="Article sections">
+        <h2 class="rail-h">Sections</h2>
+        <ul class="rail-nav plain">
+          <li><a href="#abstract">Abstract</a></li>
+          <li><a href="#fig1">Fig. 1 · Visual sampling</a></li>
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#methods">Methods</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#discussion">Discussion</a></li>
+          <li><a href="#extended-data">Extended Data</a></li>
+        </ul>
+      </nav>
+
+      <div class="rail-box">
+        <h2 class="rail-h">Identifiers &amp; links</h2>
+        <ul class="rail-links plain">
+          {{ range $pr.links }}<li><a href="{{ .url }}" rel="me noopener">{{ .label }}</a></li>{{ end }}
+        </ul>
+      </div>
+
+      <div class="rail-box">
+        <h2 class="rail-h">Education</h2>
+        <ul class="rail-edu plain">
+          {{ range $d.education }}<li><strong>{{ .degree }}</strong><br><span class="sub">{{ .institution }} ({{ .dates }})</span></li>{{ end }}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</article>
+{{ end }}
